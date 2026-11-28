@@ -1,1 +1,1 @@
-{"name":"student-feedback-issue-tracker","version":"1.0.0","private":true,"description":"Student feedback and academic issue tracking with Gemini, API keys and webhooks","scripts":{"dev":"vercel dev"},"engines":{"node":">=20"},"devDependencies":{"vercel":"^67.0.0"}}
+﻿{"name":"student-feedback-issue-tracker","version":"1.0.0","private":true,"description":"Student feedback and academic issue tracking with Gemini, API keys and webhooks","scripts":{"dev":"node dev-server.js","deploy":"vercel"},"engines":{"node":">=20"},"devDependencies":{"vercel":"^67.0.0"}}

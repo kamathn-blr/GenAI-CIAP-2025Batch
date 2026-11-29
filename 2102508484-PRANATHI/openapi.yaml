@@ -1,0 +1,54 @@
+openapi: 3.0.3
+info:
+  title: RouteSutra AI API
+  version: 1.0.0
+  description: AI-assisted public transport route and fare estimation API. Estimates are illustrative, not live operator data.
+servers:
+  - url: https://YOUR-DEPLOYMENT.vercel.app
+security:
+  - ApiKeyAuth: []
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    PlanRequest:
+      type: object
+      required: [origin, destination]
+      properties:
+        origin: {type: string, maxLength: 100, example: Indiranagar, Bengaluru}
+        destination: {type: string, maxLength: 100, example: Majestic, Bengaluru}
+        preference: {type: string, enum: [balanced, fastest, cheapest], default: balanced}
+        passengers: {type: integer, minimum: 1, maximum: 8, default: 1}
+paths:
+  /api/v1/plan:
+    post:
+      summary: Generate a public transport journey plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PlanRequest'}
+      responses:
+        '200': {description: Route plan generated}
+        '400': {description: Malformed JSON or missing fields}
+        '401': {description: Invalid API key}
+        '422': {description: Invalid field values}
+        '503': {description: API key authentication not configured}
+  /api/webhooks/subscribe:
+    post:
+      summary: Validate an HTTPS webhook endpoint
+      responses:
+        '201': {description: Webhook endpoint validated}
+        '400': {description: Invalid URL}
+        '401': {description: Invalid API key}
+  /api/webhooks/test:
+    post:
+      summary: Deliver a sample plan.created webhook event
+      responses:
+        '200': {description: Webhook delivered}
+        '400': {description: Invalid request or delivery error}
+        '401': {description: Invalid API key}
+        '502': {description: Destination returned an unsuccessful status}

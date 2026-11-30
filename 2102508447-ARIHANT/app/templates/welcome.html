@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Set up · Expense Coach{% endblock %}
+{% block focus %}
+{% set f = form or {} %}
+<div class="focus-head">
+  <div class="brand" style="margin:0"><span class="mark">₹</span> Expense Coach</div>
+</div>
+<form method="post" action="/welcome" class="focus-card" id="setup">
+  <h1>Let's set you up</h1>
+  <p class="muted">A minute of answers now means the coach judges every purchase against <em>your</em> life, not an average one. You can change all of it later in Budget.</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+  <section class="step">
+    <h2><span class="n">1</span> About you</h2>
+    <label>What should we call you?
+      <input name="display_name" required maxlength="100" autocomplete="given-name" autofocus value="{{ f.get('display_name', profile.display_name if profile and profile.display_name else '') }}"></label>
+    <fieldset class="choices"><legend>What do you do?</legend>
+      {% for key, label in occupations %}
+      <label class="choice"><input type="radio" name="occupation" value="{{ key }}" {{ 'checked' if f.get('occupation', profile.occupation if profile else '') == key }}><span>{{ label }}</span></label>
+      {% endfor %}
+    </fieldset>
+    <label>Anything else that helps? <span class="muted" style="font-weight:400">City, who you live with, what you are saving for</span>
+      <textarea name="background" rows="3" maxlength="1000">{{ f.get('background', profile.background if profile and profile.background else '') }}</textarea></label>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">2</span> Your money</h2>
+    <p class="muted" style="margin-top:-4px">Rough numbers are fine. Skip anything you are unsure about.</p>
+    <div class="grid">
+      <label>Monthly income (₹) <input name="monthly_income" inputmode="decimal" data-money="income" value="{{ f.get('monthly_income', (profile.monthly_income_paise if profile else 0)|rupees_input) }}"></label>
+      <label>Fixed costs: rent, EMIs, bills (₹) <input name="fixed_costs" inputmode="decimal" data-money="fixed" value="{{ f.get('fixed_costs', (profile.fixed_costs_paise if profile else 0)|rupees_input) }}"></label>
+      <label>Monthly savings goal (₹) <input name="savings_goal" inputmode="decimal" data-money="savings" value="{{ f.get('savings_goal', (profile.savings_goal_paise if profile else 0)|rupees_input) }}"></label>
+      <label>Spending limit for this month (₹) <input name="total_limit" inputmode="decimal" data-money="limit" value="{{ f.get('total_limit', (limit_now.total_limit_paise if limit_now else 0)|rupees_input) }}"></label>
+    </div>
+    <p class="muted suggest" id="suggest" hidden>Income minus fixed costs and savings leaves <b id="suggest-amount"></b> to spend. <button type="button" class="link" id="suggest-use">Use this as my limit</button></p>
+    <details><summary class="muted">My month does not start on the 1st</summary>
+      <label style="max-width:240px">Month starts on day (1 to 28) <input name="month_start_day" inputmode="numeric" value="{{ f.get('month_start_day', profile.month_start_day if profile else 1) }}"></label></details>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">3</span> What are you aiming for?</h2>
+    <fieldset class="choices"><legend class="sr-only">Pick any that fit</legend>
+      {% for key, label in goals_list %}
+      <label class="choice"><input type="checkbox" name="goals" value="{{ key }}" {{ 'checked' if key in goals_selected }}><span>{{ label }}</span></label>
+      {% endfor %}
+    </fieldset>
+  </section>
+
+  <div class="actions">
+    <button class="primary">Finish setup</button>
+    <button class="link" formaction="/welcome/skip" formnovalidate>Skip for now</button>
+  </div>
+</form>
+<script src="{{ asset('welcome.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create your account · Expense Coach{% endblock %}
+{% block auth %}
+<h1>Create your account</h1>
+<p class="muted">Next comes a one-minute setup, so the coach knows who you are.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post">
+  <label>Email <input type="email" name="email" required autocomplete="email" autofocus></label>
+  <label>Password <span class="muted" style="font-weight:400">(at least 8 characters)</span>
+    <input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+  {% if needs_code %}<label>Invite code <input name="invite_code" required autocomplete="off"></label>{% endif %}
+  <button class="primary">Create your account</button>
+</form>
+<p class="muted">Already registered? <a href="/login">Log in</a></p>
+{% endblock %}

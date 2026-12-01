@@ -1,0 +1,33 @@
+# Prerequisites and OS
+.DS_Store
+*.swp
+*.swo
+
+# Environment variables & secrets (CRITICAL: NEVER COMMIT SECRETS)
+.env
+.env*
+*.env
+.env.local
+.env.*.local
+!.env.example
+*.zip
+
+# Python / Virtual Environment
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Backend local runtime storage (Webhooks storage, logs)
+backend/data/
+*.log

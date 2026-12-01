@@ -1,0 +1,155 @@
+openapi: 3.0.3
+info:
+  title: Summora AI REST API
+  description: AI-Powered Notes and Document Summarisation Assistant API.
+  version: 1.0.0
+servers:
+  - url: /api/v1
+    description: Summora AI API v1
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIKey
+  schemas:
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        file_name:
+          type: string
+        file_size:
+          type: integer
+        mime_type:
+          type: string
+        word_count:
+          type: integer
+        character_count:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+    Summary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        summary_type:
+          type: string
+        difficulty:
+          type: string
+        content:
+          type: string
+        key_points:
+          type: array
+          items:
+            type: string
+
+security:
+  - BearerAuth: []
+
+paths:
+  /summarize:
+    post:
+      summary: Generate an AI summary
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                documentId:
+                  type: string
+                text:
+                  type: string
+                type:
+                  type: string
+                  enum: [quick, detailed, bullet_points, section_wise, keywords, key_concepts, definitions, action_items, study_notes, faqs]
+                length:
+                  type: string
+                  enum: [short, medium, long]
+                difficulty:
+                  type: string
+                  enum: [beginner, intermediate, advanced]
+      responses:
+        '201':
+          description: Summary generated successfully
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Unauthorized
+        '422':
+          description: Missing text or documentId
+        '429':
+          description: Rate limit exceeded
+
+  /documents:
+    get:
+      summary: List all accessible documents
+      responses:
+        '200':
+          description: List of documents
+    post:
+      summary: Upload a new document or text
+      responses:
+        '201':
+          description: Document uploaded and extracted
+
+  /documents/{id}:
+    get:
+      summary: Retrieve document details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Document details
+        '404':
+          description: Document not found
+
+  /ask:
+    post:
+      summary: Ask questions grounded in a document
+      responses:
+        '200':
+          description: Answer generated
+
+  /generate:
+    post:
+      summary: Generate MCQs, flashcards, or study notes
+      responses:
+        '200':
+          description: Study tool generated
+
+  /jobs:
+    post:
+      summary: Create asynchronous job
+      responses:
+        '202':
+          description: Job accepted
+
+  /jobs/{id}:
+    get:
+      summary: Check asynchronous job status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Job status and result

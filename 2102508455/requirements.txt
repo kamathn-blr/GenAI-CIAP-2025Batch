@@ -1,0 +1,10 @@
+# MinuteCraft AI - Meeting Minutes & Action Item Generator
+# Node.js / TypeScript Web & Server Application
+# Primary package management: package.json (Node.js runtime v18+)
+#
+# Requirements list:
+# - @google/genai (Gemini Multimodal API SDK)
+# - dotenv (Environment variable management)
+# - zod (Type-safe schema validation)
+# - react / react-dom (User Interface)
+# - vite / typescript / tailwindcss (Build & Styling)

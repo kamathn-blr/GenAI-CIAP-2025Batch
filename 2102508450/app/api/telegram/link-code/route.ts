@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {randomBytes} from "node:crypto";import {save} from "@/lib/store";
+export async function POST(){if(!process.env.TELEGRAM_BOT_TOKEN)return NextResponse.json({configured:false,error:"Telegram bot is not configured."},{status:503});const code=randomBytes(5).toString("hex").toUpperCase();await save("telegram:link-codes",{id:code,expiresAt:new Date(Date.now()+10*60*1000).toISOString()});return NextResponse.json({code,expiresInMinutes:10,botConfigured:true})}

@@ -1,0 +1,171 @@
+openapi: 3.1.0
+info:
+  title: Important Information Notifier API
+  version: 1.0.0
+  description: Authenticated API for AI command interpretation, reminders, notes, and signed update webhooks. See API.md for event signature verification and examples.
+servers:
+  - url: https://gen-ai-2-l3x4.onrender.com/api/v1
+security:
+  - bearerAuth: []
+  - apiKeyHeader: []
+paths:
+  /commands:
+    post:
+      summary: Interpret a natural-language command with Gemini or the fallback parser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message: { type: string, maxLength: 2000 }
+                timezone: { type: string, example: Asia/Kolkata }
+      responses:
+        "200": { description: Structured action returned }
+        "400": { description: Invalid request }
+        "401": { description: Missing or invalid API key }
+        "429": { description: Rate limit exceeded }
+  /reminders:
+    get:
+      summary: List reminders
+      responses:
+        "200": { description: Reminder collection }
+        "401": { description: Missing or invalid API key }
+    post:
+      summary: Create reminder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, date, time]
+              properties:
+                title: { type: string, maxLength: 180 }
+                description: { type: string, maxLength: 2000 }
+                date: { type: string, format: date }
+                time: { type: string, pattern: '^([01]\\d|2[0-3]):[0-5]\\d$' }
+                priority: { type: string, enum: [Low, Normal, High, Urgent] }
+                status: { type: string, enum: [Upcoming, Completed] }
+                channels: { type: array, items: { type: string, enum: [Web, Telegram, WhatsApp] } }
+      responses:
+        "201": { description: Reminder created }
+        "400": { description: Invalid fields }
+        "401": { description: Missing or invalid API key }
+  /reminders/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      summary: Read one reminder
+      responses:
+        "200": { description: Reminder found }
+        "404": { description: Reminder not found }
+    patch:
+      summary: Update reminder fields
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, minProperties: 1 }
+      responses:
+        "200": { description: Reminder updated }
+        "400": { description: Invalid fields }
+        "404": { description: Reminder not found }
+    delete:
+      summary: Delete reminder
+      responses:
+        "200": { description: Reminder deleted }
+        "404": { description: Reminder not found }
+  /notes:
+    get:
+      summary: List notes
+      responses:
+        "200": { description: Note collection }
+        "401": { description: Missing or invalid API key }
+    post:
+      summary: Create note
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title: { type: string, maxLength: 180 }
+                content: { type: string, maxLength: 5000 }
+                category: { type: string, enum: [Academic, Personal, Finance, Work, Events, Other] }
+                priority: { type: string, enum: [Low, Normal, High, Urgent] }
+                pinned: { type: boolean }
+      responses:
+        "201": { description: Note created }
+        "400": { description: Invalid fields }
+        "401": { description: Missing or invalid API key }
+  /notes/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      summary: Read one note
+      responses:
+        "200": { description: Note found }
+        "404": { description: Note not found }
+    patch:
+      summary: Update note fields
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, minProperties: 1 }
+      responses:
+        "200": { description: Note updated }
+        "400": { description: Invalid fields }
+        "404": { description: Note not found }
+    delete:
+      summary: Delete note
+      responses:
+        "200": { description: Note deleted }
+        "404": { description: Note not found }
+  /webhooks:
+    get:
+      summary: List webhook registrations without signing secrets
+      responses:
+        "200": { description: Webhook registrations }
+    post:
+      summary: Register a public HTTPS webhook endpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url, events]
+              properties:
+                url: { type: string, format: uri }
+                events: { type: array, minItems: 1, items: { type: string, enum: [reminder.created, reminder.updated, reminder.deleted, note.created, note.updated, note.deleted, command.interpreted, notification.sent] } }
+      responses:
+        "201": { description: Subscription created; signing secret is returned once }
+        "400": { description: Invalid URL or event list }
+  /webhooks/{id}:
+    delete:
+      summary: Delete webhook registration
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Subscription deleted }
+        "404": { description: Subscription not found }
+  /webhook-deliveries:
+    get:
+      summary: List latest webhook delivery outcomes
+      responses:
+        "200": { description: Up to 100 recent delivery attempts }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    apiKeyHeader:
+      type: apiKey
+      in: header
+      name: X-API-Key

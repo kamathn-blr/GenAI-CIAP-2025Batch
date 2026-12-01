@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load tz %}
+{% block title %}My Activity{% endblock %}
+{% block content %}
+{% timezone event_timezone %}
+<div class="page-head">
+  <div>
+    <span class="profile-avatar" aria-hidden="true">{{ user.first_name|default:user.username|first|upper }}</span><h1>Welcome, {{ user.first_name|default:user.username }}</h1>
+    <p>Track your upcoming event passes and notifications.</p>
+  </div>
+  <a class="button secondary" href="/#events">Discover more events</a>
+</div>
+
+<section class="admin-stats" aria-label="My activity summary"><div class="stat-card"><span>Registered events</span><strong data-count>{{ seats|length }}</strong></div><div class="stat-card"><span>Upcoming</span><strong data-count>{{ upcoming_count }}</strong></div><div class="stat-card"><span>Completed</span><strong data-count>{{ completed_count }}</strong></div><div class="stat-card"><span>Account</span><a href="{% url 'profile' %}">My profile</a></div></section>
+<div class="quick-links overview"><a class="button secondary" href="{% url 'notifications' %}">Notification centre</a><a class="button secondary" href="/assistant/">Event assistant</a></div>
+<form class="panel" method="post" action="{% url 'email_preferences' %}">
+  {% csrf_token %}
+  <label><input type="checkbox" name="reminders" {% if reminders %}checked{% endif %}> Email me 30 minutes before events</label>
+  <button class="button sm secondary">Save preference</button>
+</form>
+<div class="grid">
+  <section class="panel">
+    <h2 style="margin-top:0">My registrations</h2>
+    <div class="feed-list">
+      {% for seat in seats %}
+      <div class="feed-item">
+        <div style="display:flex;gap:.85rem;align-items:flex-start">
+          <img src="{% if seat.event.image_url and seat.event.image_source != 'fallback' %}{{ seat.event.image_url }}{% else %}{% url 'category_cover' seat.event.category|slugify|default:'other' %}{% endif %}" alt="{{ seat.event.image_alt|default:'Illustration for the '|add:seat.event.category|add:' event '|add:seat.event.title }}" width="80" height="54" loading="lazy" style="width:5rem;height:3.4rem;object-fit:cover;border-radius:.5rem;flex-shrink:0">
+          <div style="flex:1;min-width:0">
+            <div class="feed-item-head">
+              <strong><a href="{% url 'detail' seat.event_id %}">{{ seat.event.title }}</a></strong>
+              {% if seat.event.cancelled %}
+              <span class="badge badge-cancelled">Cancelled</span>
+              {% else %}
+              <span class="badge badge-open">Confirmed</span>
+              {% endif %}
+            </div>
+            <p class="muted" style="font-size:.9rem">{{ seat.event.venue }} · {{ seat.event.starts_at|date:"j M Y, H:i T" }}</p>
+            <p>Confirmation email · {{ seat.confirmation_status }}<br>Reminder · {{ seat.reminder_status }}</p>
+            <div class="actions" style="margin:.6rem 0 0">
+              <a class="button sm secondary" href="{% url 'booked' seat.event_id %}">View Pass</a>
+              <a class="button sm ghost" href="{% url 'detail' seat.event_id %}">Event Page</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="feed-item" style="text-align:center;padding:2rem">
+        <p class="muted">No registrations yet.</p>
+        <a class="button sm" href="/#events">Browse events</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Notifications</h2>
+    <div class="feed-list">
+      {% for notice in notices %}
+      <div class="feed-item">
+        <p style="margin-top:0">{{ notice.message }}</p>
+        <small>{{ notice.created_at|date:"j M Y, H:i T" }} · <a href="{% url 'detail' notice.event_id %}">View event</a></small>
+      </div>
+      {% empty %}
+      <div class="feed-item" style="text-align:center;padding:2rem">
+        <p class="muted">No notifications yet. Confirmations, updates, and reminders will appear here.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% if recommendations %}<section class="overview panel"><h2>More events to explore</h2><div class="grid">{% for item in recommendations %}<article class="feed-item"><span class="badge">{{ item.category }}</span><h3><a href="{% url 'detail' item.pk %}">{{ item.title }}</a></h3><p>{{ item.starts_at|date:"j M · H:i T" }} · {{ item.venue }}</p></article>{% endfor %}</div></section>{% endif %}
+{% endtimezone %}
+{% endblock %}

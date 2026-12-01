@@ -1,0 +1,2 @@
+Contact alex@example.com or billing+2026@studio.io.
+The invalid entry is name@.

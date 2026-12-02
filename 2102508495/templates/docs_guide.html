@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}API guide{% endblock %}
+{% block content %}
+<section class="docs-heading">
+  <h1>API guide</h1>
+  <p>Endpoints for parcel records, status updates, assistant questions, and webhooks.</p>
+  <a href="/docs">Interactive API reference</a>
+</section>
+<div class="docs-layout">
+  <aside class="docs-sidebar" aria-label="API guide contents">
+    <h2>Contents</h2>
+    <a href="#authentication">Authentication</a>
+    <a href="#create-parcel">Create a parcel</a>
+    <a href="#get-parcel">Get tracking details</a>
+    <a href="#update-status">Update status</a>
+    <a href="#assistant">Parcel assistant</a>
+    <a href="#webhooks">Webhooks</a>
+    <a href="#inbound-email">Inbound email</a>
+    <a href="#responses">Responses and errors</a>
+  </aside>
+  <div class="docs-content">
+    <section class="docs-section" id="authentication">
+      <h2>Authentication</h2>
+      <p>This API is for other applications. People use the website with an account instead: signed-in users see only their own parcels, and a parcel that is not theirs shows status only. API keys are unaffected and stay scoped to their own owner.</p>
+      <p>Send the API key in the <code>x-api-key</code> header. Read keys can retrieve parcels and use the assistant. Write keys can create parcels, update status, and manage webhooks. Never put a key in browser code or a public repository.</p>
+      <div class="code-block"><button type="button" class="copy-code" data-copy-code>Copy</button><pre><code>curl -H "x-api-key: YOUR_API_KEY" \
+  https://your-app.example/api/v1/parcels/DEMO-PARCEL-001</code></pre></div>
+    </section>
+    <section class="docs-section" id="create-parcel">
+      <h2>Create a parcel <span class="method-label">POST · 201</span></h2>
+      <p>Creates a parcel and its initial timeline event.</p>
+      <div class="code-block"><button type="button" class="copy-code" data-copy-code>Copy</button><pre><code>curl -X POST https://your-app.example/api/v1/parcels \
+  -H "x-api-key: YOUR_WRITE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"tracking_id":"DEMO-NEW-001","destination":"London","eta":"2026-12-01T10:00:00Z"}'</code></pre></div>
+    </section>
+    <section class="docs-section" id="get-parcel">
+      <h2>Get tracking details <span class="method-label">GET · 200</span></h2>
+      <p>Returns an owner-scoped parcel and its timeline in chronological order. The ID may be the tracking ID, a courier AWB number or a shop order ID. An order ID with several shipments returns 409 <code>ambiguous_order_id</code> listing their tracking IDs.</p>
+      <div class="code-block"><button type="button" class="copy-code" data-copy-code>Copy</button><pre><code>curl https://your-app.example/api/v1/parcels/DEMO-PARCEL-001 \
+  -H "x-api-key: YOUR_READ_KEY"</code></pre></div>
+    </section>
+    <section class="docs-section" id="update-status">
+      <h2>Update parcel status <span class="method-label">PATCH · 200</span></h2>
+      <p>Updates status and appends a timeline event. Valid statuses: created, picked_up, in_transit, out_for_delivery, delivered, delayed, failed_delivery.</p>
+      <div class="code-block"><button type="button" class="copy-code" data-copy-code>Copy</button><pre><code>curl -X PATCH https://your-app.example/api/v1/parcels/DEMO-PARCEL-001/status \
+  -H "x-api-key: YOUR_WRITE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"in_transit","location":"Sorting facility"}'</code></pre></div>
+    </section>
+    <section class="docs-section" id="assistant">
+      <h2>Parcel assistant <span class="method-label">POST · 200</span></h2>
+      <p>Answers questions in English, Hindi or Kannada using only your parcel’s records, and declines unrelated requests. The tracking ID can be sent in <code>tracking_id</code> or written inside <code>question</code>. For follow-up questions, send up to 10 earlier turns in <code>history</code> (oldest first, roles <code>user</code> or <code>assistant</code>). Each text is limited to 1,000 characters. The assistant is read-only.</p>
+      <div class="code-block"><button type="button" class="copy-code" data-copy-code>Copy</button><pre><code>curl -X POST https://your-app.example/api/v1/assistant \
+  -H "x-api-key: YOUR_READ_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"And when will it arrive?",
+       "history":[{"role":"user","text":"Where is DEMO-PARCEL-001?"},
+                  {"role":"assistant","text":"It is in transit at the sorting facility."}]}'</code></pre></div>
+      <p>The response contains the answer and the records it was based on. <code>tracking_id</code> and <code>parcel</code> are <code>null</code> when no tracking ID was given; an unknown ID returns <code>404</code>.</p>
+      <div class="code-block"><button type="button" class="copy-code" data-copy-code>Copy</button><pre><code>{"success":true,"data":{
+  "answer":"It is expected on 01 Dec 2026, 03:30 PM IST.",
+  "tracking_id":"DEMO-PARCEL-001",
+  "parcel":{"id":"…","tracking_id":"DEMO-PARCEL-001","status":"in_transit","eta":"2026-12-01T10:00:00+00:00", …},
+  "timeline":[{"status":"in_transit","location":"Sorting facility","occurred_at":"…","description":"…"}]}}</code></pre></div>
+    </section>
+    <section class="docs-section" id="webhooks">
+      <h2>Webhooks</h2>
+      <p>Register HTTPS endpoints, list the owner’s endpoints, or delete an endpoint by ID. The registration response includes its signing secret once.</p>
+      <div class="code-block"><button type="button" class="copy-code" data-copy-code>Copy</button><pre><code>curl -X POST https://your-app.example/api/v1/webhooks \
+  -H "x-api-key: YOUR_WRITE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://example.com/webhooks/parcels"}'
+
+curl https://your-app.example/api/v1/webhooks \
+  -H "x-api-key: YOUR_READ_KEY"
+
+curl -X DELETE https://your-app.example/api/v1/webhooks/WEBHOOK_UUID \
+  -H "x-api-key: YOUR_WRITE_KEY"</code></pre></div>
+      <h3>Verify delivery signatures</h3>
+      <p>Each delivery sends <code>X-Timestamp</code> (Unix seconds) and <code>X-Signature: sha256=&lt;lowercase-hex-digest&gt;</code>. Compute HMAC-SHA256 with the webhook secret over <code>&lt;X-Timestamp&gt;.&lt;raw body&gt;</code>, using the exact UTF-8 bytes received, and compare in constant time. Reject timestamps more than five minutes old so a captured request cannot be replayed. Do not parse and re-serialize the body first.</p>
+      <div class="code-block"><button type="button" class="copy-code" data-copy-code>Copy</button><pre><code>import hashlib, hmac, time
+
+def verify(secret, timestamp, body, signature):
+    if not timestamp.isdigit() or abs(time.time() - int(timestamp)) &gt; 300:
+        return False
+    expected = "sha256=" + hmac.new(
+        secret.encode(), timestamp.encode() + b"." + body, hashlib.sha256
+    ).hexdigest()
+    return hmac.compare_digest(expected, signature)</code></pre></div>
+      <p>Receivers written for the earlier body-only signature must switch to this format.</p>
+    </section>
+    <section class="docs-section" id="inbound-email">
+      <h2>Inbound email <span class="method-label">POST · 200</span></h2>
+      <p>CloudMailin posts forwarded parcel emails here in its JSON (Normalized) format. This route uses <code>Authorization: Bearer &lt;INBOUND_EMAIL_SECRET&gt;</code> instead of an API key, and the address decides the owner: the sender decides the owner. Mail to the shared address (<code>base@…</code>) from a registered user's email, with SPF passing, creates parcels owned by that user; a personal address (<code>base+tag@…</code>, shown on My account) works the same way. Mail from anyone else is accepted only from senders in <code>ALLOWED_EMAIL_SENDERS</code>, and belongs to the admin owner. Gemini extracts the shipments; only values written in the email are stored.</p>
+      <div class="code-block"><button type="button" class="copy-code" data-copy-code>Copy</button><pre><code>curl -X POST https://your-app.example/api/v1/inbound-email   -H "Authorization: Bearer YOUR_INBOUND_SECRET"   -H "Content-Type: application/json"   -d '{"envelope":{"from":"you@example.com","spf":{"result":"pass"}},"headers":{"message_id":"&lt;test-1@example.com&gt;"},"plain":"Waybill No. 81234567890 is out for delivery to MYSURU. Blue Dart"}'</code></pre></div>
+      <p>200 returns <code>result</code>: <code>imported</code>, <code>updated</code>, <code>unchanged</code>, <code>no_shipment</code>, <code>failed</code> or <code>duplicate</code>. 401 wrong secret, 403 <code>sender_not_allowed</code>, <code>spf_not_passed</code> or <code>unknown_recipient</code>, 413 over 1 MB, 429 rate limited, 503 Gemini unavailable (CloudMailin retries).</p>
+    </section>
+    <section class="docs-section" id="responses">
+      <h2>Responses and errors</h2>
+      <div class="code-block"><button type="button" class="copy-code" data-copy-code>Copy</button><pre><code>{"success":true,"data":{"tracking_id":"DEMO-PARCEL-001"}}
+{"success":false,"error":{"code":"parcel_not_found","message":"No parcel matches that tracking ID."}}</code></pre></div>
+      <ul class="error-list">
+        <li><code>400</code> Invalid input or webhook URL</li><li><code>401</code> Missing or invalid API key</li>
+        <li><code>403</code> API key lacks the required scope</li><li><code>404</code> Parcel or webhook not found</li>
+        <li><code>409</code> Tracking ID already exists</li><li><code>429</code> Rate limit or assistant quota reached</li>
+        <li><code>502 / 504</code> Assistant upstream error or timeout</li>
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{
+  "name": "ai-code-converter",
+  "version": "1.0.0",
+  "description": "Full-stack AI-powered Java <-> Python code converter using Google Gemini API",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix client",
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"blue,cyan\" \"node server/index.js\" \"npm run dev --prefix client\"",
+    "dev:server": "node server/index.js",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "node server/index.js",
+    "test": "node --test server/tests/*.test.js"
+  },
+  "keywords": [
+    "ai",
+    "code-converter",
+    "gemini",
+    "java",
+    "python",
+    "react",
+    "express",
+    "monaco-editor"
+  ],
+  "author": "AI Developer",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^3.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.10.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "supertest": "^7.0.0"
+  }
+}

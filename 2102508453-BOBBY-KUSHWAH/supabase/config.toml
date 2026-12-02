@@ -1,0 +1,8 @@
+project_id = "buaxhgopkqqbksimlcoj"
+
+[auth]
+site_url = "https://campusfix-maintenance-system.vercel.app"
+additional_redirect_urls = [
+  "https://campusfix-maintenance-system.vercel.app/**",
+  "http://localhost:3000/**",
+]

@@ -1,0 +1,28 @@
+VAULTGUARD 2.0 — SECURE PASSWORD MANAGER WITH PASSWORD STRENGTH ANALYSIS
+
+Name: BOOPESH RAJ K R       USN: 2102508454
+Course: Gen AI Applications (BTIN337)
+
+Objective:
+To build and deploy a full-stack password manager that securely stores credentials, analyses password strength and demonstrates REST APIs, GenAI integration and webhooks.
+
+Technology:
+HTML, CSS, JavaScript, Node.js, Express.js, MongoDB Atlas, Mongoose, Google Gemini API, Vercel and Web Crypto API.
+
+Working:
+Users register and sign in with an account password hashed using bcrypt. A separate vault master password stays in the browser. PBKDF2-SHA-256 derives a 256-bit key, and AES-256-GCM encrypts the vault before it is sent to the Express backend. MongoDB stores only the salt, IV and ciphertext. The app supports adding, editing, deleting, searching and copying logins, password generation, strength/reuse analysis and encrypted backup/restore.
+
+GenAI:
+Google Gemini provides recommendations using aggregate counts (total, weak and reused credentials) and a security-education chatbot. The chatbot sends only the user-entered conversation, not saved vault entries. Users must not enter passwords, recovery codes, API keys or personal information. The API key is kept in server environment variables.
+
+API and Webhooks:
+Express provides authentication, encrypted vault, AI advice, API-key and webhook endpoints. External apps use an x-api-key header; only encrypted vault content is returned. Vault updates trigger JSON webhooks signed with HMAC-SHA-256.
+
+Security:
+bcrypt password hashing, HttpOnly/SameSite session cookies, rate limiting, Helmet, input validation, AES-GCM encryption, PBKDF2 key derivation, random IVs, hashed API keys and signed webhooks.
+
+Deployment:
+Designed for Vercel with MongoDB Atlas. Environment variables include MONGODB_URI, JWT_SECRET, COOKIE_SECURE, APP_ORIGIN and GEMINI_API_KEY.
+
+Conclusion:
+VaultGuard combines full-stack development, client-side encryption, Generative AI, REST API integration and webhook communication. It is an educational prototype and requires independent security review before real-world use.

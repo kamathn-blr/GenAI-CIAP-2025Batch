@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>VaultGuard — Secure Password Manager</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="logo">V</span><span><b>VaultGuard</b><small>Secure Password Manager</small></span></a><div id="topActions" class="hidden"><span id="userLabel" class="muted"></span><button id="lockBtn" class="btn ghost">Lock vault</button><button id="logoutBtn" class="btn ghost">Sign out</button></div></header>
+<main class="container">
+<section id="authView" class="auth-card panel">
+<div class="eyebrow">PRIVATE BY DESIGN</div><h1 id="authTitle">Your passwords, protected.</h1><p id="authSubtitle" class="muted">Create an account to sync your encrypted vault across sessions.</p>
+<div class="tabs"><button id="showLogin" class="tab">Sign in</button><button id="showRegister" class="tab active">Create account</button></div>
+<form id="authForm"><label>Email address<input id="email" type="email" autocomplete="email" required maxlength="254"></label><label>Account password<input id="accountPassword" type="password" autocomplete="current-password" minlength="12" required><small>At least 12 characters. This signs in to your account.</small></label><div id="masterWrap"><label>Vault master password<input id="masterPassword" type="password" autocomplete="new-password" minlength="12" required><small>Separate from your account password. It encrypts and unlocks your vault in this browser.</small></label></div><button class="btn primary wide" id="authSubmit">Create account</button><p id="authError" class="error"></p></form>
+<div class="notice">Your vault master password is never sent to the server. If you forget it, the server cannot recover your saved passwords.</div>
+</section>
+
+<section id="vaultView" class="hidden">
+<div class="welcome"><div><div class="eyebrow">ENCRYPTED VAULT</div><h1>Your digital keys.</h1><p class="muted">Credentials are encrypted in your browser before they reach MongoDB.</p></div><button id="addBtn" class="btn primary">＋ Add login</button></div>
+<div class="stats"><div class="stat panel"><span>Saved logins</span><b id="totalCount">0</b></div><div class="stat panel"><span>Strong passwords</span><b id="strongCount">0</b></div><div class="stat panel"><span>Needs attention</span><b id="weakCount">0</b></div></div>
+<div class="grid">
+<section class="panel"><div class="section-head"><h2>Saved credentials</h2><input id="search" class="search" placeholder="Search website or username"></div><div id="entries"></div></section>
+<aside class="panel side"><h2>Security centre</h2><p class="muted">Get AI-generated advice using aggregate counts only. Passwords are never sent to Gemini.</p><button id="aiBtn" class="btn secondary wide">Ask Gemini for advice</button><pre id="aiAdvice" class="advice">Your security recommendations will appear here.</pre><hr><h3>Gemini security assistant</h3><p class="hint">Ask general security questions. Chat messages go to Gemini; never include passwords, recovery codes, API keys, or personal information. Saved vault entries are not sent.</p><div id="chatMessages" class="chat-messages" role="log" aria-live="polite"><p class="chat-empty">Ask about password safety, account protection, or how VaultGuard works.</p></div><form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Ask the security assistant</label><textarea id="chatInput" maxlength="1000" rows="3" placeholder="Ask a general security question…" required></textarea><button id="chatSend" class="btn secondary wide" type="submit">Send message</button></form><hr><h3>Password generator</h3><div class="generator"><input id="generated" readonly value=""><button id="generateBtn" class="btn secondary">Generate</button></div><button id="copyGenerated" class="btn ghost wide">Copy generated password</button><hr><h3>Integrations</h3><button id="apiKeyBtn" class="btn ghost wide">Create API key</button><button id="webhookBtn" class="btn ghost wide">Register webhook</button><p class="hint">API keys and webhook signing secrets are shown only once. Store them securely.</p><hr><button id="exportBtn" class="btn ghost wide">Download encrypted backup</button><button id="importBtn" class="btn ghost wide">Restore encrypted backup</button><input type="file" id="backupFile" class="hidden" accept="application/json">
+</aside></div>
+</section>
+</main>
+
+<div id="entryModal" class="modal hidden"><form id="entryForm" class="panel modal-card"><div class="section-head"><h2 id="modalTitle">Add login</h2><button type="button" id="closeModal" class="btn ghost">✕</button></div><input id="entryId" type="hidden"><label>Website / service<input id="site" required maxlength="120"></label><label>Website URL<input id="siteUrl" type="url" placeholder="https://example.com" maxlength="500"></label><label>Username / email<input id="username" maxlength="254"></label><label>Password<div class="password-input"><input id="password" type="password" autocomplete="new-password" required maxlength="1024"><button id="togglePassword" type="button" class="btn ghost" aria-pressed="false">Show</button></div><small id="strengthText">Strength: —</small></label><label>Notes<textarea id="notes" maxlength="2000"></textarea></label><p id="entryError" class="error"></p><button class="btn primary wide">Save encrypted login</button></form></div>
+<div id="secretModal" class="modal hidden"><div class="panel modal-card"><div class="section-head"><h2 id="secretTitle">Save this secret</h2><button id="secretClose" class="btn ghost">✕</button></div><p class="muted">This value is displayed once. Copy it and store it in a secure place.</p><textarea id="secretValue" readonly></textarea><button id="copySecret" class="btn primary wide">Copy secret</button></div></div>
+<div id="toast" role="status" class="toast hidden"></div>
+<script src="/app.js" defer></script>
+</body></html>

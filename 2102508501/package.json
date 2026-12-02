@@ -1,0 +1,7 @@
+{
+  "name": "phishguard-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal phishing and suspicious URL detection assistant",
+  "engines": { "node": ">=18" }
+}

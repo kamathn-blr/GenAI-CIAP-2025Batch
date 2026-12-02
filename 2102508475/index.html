@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <meta name="description" content="A calm workspace for open-source contributions and hackathon goals." />
+    <title>Contributor Hub — make your next move</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- LANDING PAGE — shown when not signed in -->
+    <div id="landingPage" class="landing-page">
+      <header class="landing-nav">
+        <div class="landing-nav-inner">
+          <a href="#top" class="brand landing-brand">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="20" height="20"><path d="M16 14v12a8 8 0 0 0 8 8h8" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M32 14v10a10 10 0 0 1-10 10" fill="none" stroke="#93c5fd" stroke-width="3.8" stroke-linecap="round"/><circle cx="16" cy="14" r="4.2" fill="#fff"/><circle cx="32" cy="14" r="4.2" fill="#fbbf24"/><circle cx="32" cy="34" r="4.2" fill="#fff"/></svg></span>
+            <span>Contributor <span class="brand-light">Hub</span></span>
+          </a>
+          <nav class="landing-links" aria-label="Landing navigation">
+            <a href="#features">Features</a>
+            <a href="#workflow">How it works</a>
+            <a href="#security">API &amp; Security</a>
+          </nav>
+          <div class="landing-nav-actions">
+            <button type="button" id="landingSignIn" class="button landing-signin-btn">Sign in</button>
+            <button type="button" id="landingGetStarted" class="button button-green">Get started →</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="top" class="landing-main">
+        <section class="landing-hero">
+          <div class="landing-hero-grid">
+            <div class="landing-hero-copy">
+              <div class="landing-badge"><span class="eyebrow-dot"></span> OPEN-SOURCE &amp; HACKATHON TRACKER</div>
+              <h1 class="landing-title">Make every contribution and hackathon <em>count.</em></h1>
+              <p class="landing-tagline">A focused workspace for student developers to track open-source contributions, stay ahead of hackathon deadlines, and get voice-enabled Gemini guidance—backed by persistent cloud storage and signed webhooks.</p>
+              <div class="landing-ctas">
+                <button type="button" id="landingCreateAccount" class="button button-green landing-cta-primary">Create free account →</button>
+                <button type="button" id="landingSignIn2" class="button landing-cta-secondary">Sign in to workspace</button>
+              </div>
+              <div class="landing-trust">
+                <span>✓ Free-tier Gemini mentor</span>
+                <span>✓ Isolated user workspaces</span>
+                <span>✓ REST API &amp; HMAC webhooks</span>
+              </div>
+            </div>
+
+            <div class="landing-preview" aria-hidden="true">
+              <div class="preview-window">
+                <div class="preview-bar">
+                  <span class="preview-dots"><i></i><i></i><i></i></span>
+                  <span class="preview-url">contributorhub / overview</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-stats">
+                    <div class="preview-stat">
+                      <span>CONTRIBUTIONS</span>
+                      <b>12</b>
+                      <small>7 merged</small>
+                    </div>
+                    <div class="preview-stat">
+                      <span>HACKATHONS</span>
+                      <b>4</b>
+                      <small>Next in 5d</small>
+                    </div>
+                    <div class="preview-stat accent">
+                      <span>THIS WEEK</span>
+                      <b>3 moves</b>
+                      <small>Target reached</small>
+                    </div>
+                  </div>
+                  <div class="preview-panel">
+                    <div class="preview-panel-head">
+                      <b>Contribution Pipeline</b>
+                      <span>58% merged</span>
+                    </div>
+                    <div class="preview-bar-track">
+                      <i style="width:58%;background:#2563eb"></i>
+                      <i style="width:17%;background:#d97706"></i>
+                      <i style="width:17%;background:#60a5fa"></i>
+                      <i style="width:8%;background:#cbd5e1"></i>
+                    </div>
+                  </div>
+                  <div class="preview-chat">
+                    <div class="preview-chat-badge">✦ Voice &amp; Text Mentor</div>
+                    <p>“Focus on finishing your open documentation update first, then outline a 3-screen MVP for Saturday’s hackathon.”</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" class="landing-section">
+          <div class="landing-container">
+            <div class="section-head">
+              <span class="landing-eyebrow">EVERYTHING YOU NEED</span>
+              <h2>Built for real contributor momentum</h2>
+              <p>Explore what is inside before you create an account.</p>
+            </div>
+            <div class="landing-cards">
+              <article class="landing-card">
+                <div class="landing-card-icon green">⌘</div>
+                <h3>Contribution Tracker</h3>
+                <p>Log pull requests, issues, documentation, and reviews. Filter by status or type, update progress inline, and export CSV or JSON anytime.</p>
+              </article>
+              <article class="landing-card">
+                <div class="landing-card-icon orange">✳</div>
+                <h3>Hackathon Planner</h3>
+                <p>Track events, project themes, submission links, and automatic day-by-day countdown badges so deadlines never sneak up on you.</p>
+              </article>
+              <article class="landing-card">
+                <div class="landing-card-icon green">🎙️</div>
+                <h3>Voice-Enabled Gemini Chat</h3>
+                <p>Click the floating chat icon anywhere in your workspace to type or speak your question and get practical next steps from Gemini.</p>
+              </article>
+              <article class="landing-card">
+                <div class="landing-card-icon orange">◔</div>
+                <h3>Visual Progress Analytics</h3>
+                <p>See merge rates, weekly momentum targets, contribution type breakdowns, and upcoming event readiness at a glance.</p>
+              </article>
+              <article class="landing-card">
+                <div class="landing-card-icon green">🔑</div>
+                <h3>Personal API Keys</h3>
+                <p>Generate scoped API keys inside your workspace to read and write your own tracker records from scripts or external apps.</p>
+              </article>
+              <article class="landing-card">
+                <div class="landing-card-icon orange">🔔</div>
+                <h3>Signed Webhooks</h3>
+                <p>Receive and verify HMAC-SHA256 webhook updates in real time with full delivery logs and one-click signed test events.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="workflow" class="landing-section landing-section-alt">
+          <div class="landing-container">
+            <div class="section-head">
+              <span class="landing-eyebrow">HOW IT WORKS</span>
+              <h2>From your first issue to hackathon demo day</h2>
+            </div>
+            <div class="workflow-grid">
+              <div class="workflow-step">
+                <span class="step-num">01</span>
+                <h3>Create your workspace</h3>
+                <p>Sign up with email and password, with secure 6-digit email verification code recovery if you ever forget it.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="step-num">02</span>
+                <h3>Track contributions &amp; hackathons</h3>
+                <p>Keep all repositories, statuses, links, and hackathon themes organized in one shared Upstash Redis database.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="step-num">03</span>
+                <h3>Ask Gemini by voice or text</h3>
+                <p>Use the floating assistant to brainstorm hackathon scopes or pick your next open-source move without leaving the page.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="security" class="landing-section">
+          <div class="landing-container">
+            <div class="security-banner">
+              <div>
+                <span class="landing-eyebrow">API &amp; SECURITY</span>
+                <h2>Server-side credentials, zero exposed keys</h2>
+                <p>Gemini API keys, Redis tokens, and webhook secrets stay strictly on the server. Sessions use signed HTTP-only cookies and per-user data isolation.</p>
+              </div>
+              <div class="security-actions">
+                <button type="button" id="landingBottomCta" class="button button-green">Start tracking free →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="landing-footer">
+        <div class="landing-footer-inner">
+          <span>Contributor Hub · Open-Source &amp; Hackathon Tracker</span>
+          <span>Powered by Upstash Redis, Gemini &amp; Vercel</span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" id="brandLink" href="#overview" aria-label="Contributor Hub overview">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="18" height="18"><path d="M16 14v12a8 8 0 0 0 8 8h8" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M32 14v10a10 10 0 0 1-10 10" fill="none" stroke="#93c5fd" stroke-width="3.8" stroke-linecap="round"/><circle cx="16" cy="14" r="4.2" fill="#fff"/><circle cx="32" cy="14" r="4.2" fill="#fbbf24"/><circle cx="32" cy="34" r="4.2" fill="#fff"/></svg></span>
+          <span>Contributor <span class="brand-light">Hub</span></span>
+        </a>
+        <div class="workspace-label">YOUR WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button type="button" class="nav-link active" data-view="overview" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">◫</span> Overview
+          </button>
+          <button type="button" class="nav-link" data-view="contributions">
+            <span class="nav-icon" aria-hidden="true">⌘</span> Contributions
+            <span id="contributionNavCount" class="nav-count">0</span>
+          </button>
+          <button type="button" class="nav-link" data-view="hackathons">
+            <span class="nav-icon" aria-hidden="true">✳</span> Hackathons
+            <span id="hackathonNavCount" class="nav-count">0</span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-icon" aria-hidden="true">✦</span>
+            <div>
+              <b>Small steps, real impact.</b>
+              <p>Keep showing up for the projects you care about.</p>
+            </div>
+          </div>
+          <div class="profile">
+            <div class="avatar" id="userAvatar" aria-hidden="true">Y</div>
+            <div class="profile-copy">
+              <b id="userDisplayName">Your workspace</b>
+              <span id="workspaceConnectionLabel">Checking connection…</span>
+            </div>
+            <button type="button" id="openWorkspaceMenu" class="more-button" aria-label="Workspace status and menu" title="Workspace status">···</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumbCurrent">Overview</b></div>
+          <div class="topbar-right">
+            <span class="today-label" id="todayLabel"></span>
+            <button type="button" id="openNotifications" class="icon-button" aria-label="Webhook and activity notifications" title="Webhook notifications">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <i id="notificationDot" class="hidden"></i>
+            </button>
+            <button type="button" id="signOut" class="text-button sign-out hidden">Sign out</button>
+            <button type="button" id="quickAdd" class="button button-dark button-small"><span>＋</span> Quick add</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <div id="workspaceBanner" class="status-banner hidden" role="status" aria-live="polite">
+            <span id="workspaceBannerText"></span>
+            <button type="button" id="retryLoadButton" class="button button-quiet button-small hidden">Retry</button>
+          </div>
+
+          <section id="overviewView" class="view active-view">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CONTRIBUTOR SPACE</div>
+                <h1>Make your next<br class="mobile-break" /> move <em>count.</em></h1>
+                <p class="heading-subtitle">A little progress today can make a big difference tomorrow.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="button button-quiet" id="importCertificateButton">⇧ <span>Import certificate</span></button>
+                <button type="button" class="button button-green" id="addFirstButton">＋ <span>Add an entry</span></button>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card">
+                <div class="stat-top"><span>CONTRIBUTIONS</span><span class="stat-icon green-tint" aria-hidden="true">⌘</span></div>
+                <div class="stat-value" id="statContributions">0</div>
+                <div class="stat-foot"><span class="stat-dot green-dot"></span><span id="statContributionFoot">Start with your first contribution</span></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span>HACKATHONS</span><span class="stat-icon orange-tint" aria-hidden="true">✳</span></div>
+                <div class="stat-value" id="statHackathons">0</div>
+                <div class="stat-foot"><span class="stat-dot orange-dot"></span><span id="statHackathonFoot">Find an event to join</span></div>
+              </article>
+              <article class="stat-card stat-card-featured">
+                <div class="stat-top"><span>THIS WEEK</span><span class="stat-icon white-tint" aria-hidden="true">↗</span></div>
+                <div class="stat-value" id="statWeek">0<span class="stat-suffix"> moves</span></div>
+                <div class="stat-foot"><span class="stat-dot white-dot"></span><span id="statWeekFoot">Keep your momentum going</span></div>
+                <div class="featured-orbit" aria-hidden="true"></div>
+              </article>
+            </div>
+
+            <section class="progress-grid" aria-label="Progress indicators">
+              <article class="panel progress-panel">
+                <div class="progress-head">
+                  <div>
+                    <div class="panel-kicker">CONTRIBUTION PIPELINE</div>
+                    <h3>Merge &amp; completion progress</h3>
+                  </div>
+                  <span class="progress-metric" id="contributionMergeRate">0% merged</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-label="Contribution merge progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="contributionProgressTrack">
+                  <div class="progress-seg seg-merged" id="segMerged"></div>
+                  <div class="progress-seg seg-submitted" id="segSubmitted"></div>
+                  <div class="progress-seg seg-active" id="segActive"></div>
+                  <div class="progress-seg seg-planned" id="segPlanned"></div>
+                </div>
+                <div class="progress-legend" id="contributionLegend">
+                  <span><i class="dot-merged"></i> 0 merged</span>
+                  <span><i class="dot-submitted"></i> 0 submitted</span>
+                  <span><i class="dot-active"></i> 0 in progress</span>
+                  <span><i class="dot-planned"></i> 0 planned</span>
+                </div>
+                <div class="type-breakdown" id="contributionTypeBreakdown"></div>
+              </article>
+
+              <article class="panel progress-panel">
+                <div class="progress-head">
+                  <div>
+                    <div class="panel-kicker">HACKATHON READINESS</div>
+                    <h3>Event momentum</h3>
+                  </div>
+                  <span class="progress-metric orange-metric" id="hackathonCountdown">No upcoming dates</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-label="Hackathon readiness progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hackathonProgressTrack">
+                  <div class="progress-seg seg-submitted" id="hackSegReady"></div>
+                </div>
+                <div class="progress-legend" id="hackathonLegend">
+                  <span><i class="dot-submitted"></i> 0 active or submitted</span>
+                  <span><i class="dot-planned"></i> 0 interested</span>
+                </div>
+              </article>
+            </section>
+
+            <div class="dashboard-grid">
+              <section class="panel activity-panel">
+                <div class="panel-heading">
+                  <div><div class="panel-kicker">YOUR JOURNEY</div><h2>Recent activity</h2></div>
+                  <button type="button" class="text-button" data-go="contributions">View all <span>↗</span></button>
+                </div>
+                <div id="recentActivity" class="activity-list"></div>
+              </section>
+              <section class="panel events-panel">
+                <div class="panel-heading">
+                  <div><div class="panel-kicker">ON THE HORIZON</div><h2>Upcoming events</h2></div>
+                  <button type="button" class="text-button" data-go="hackathons">See all <span>↗</span></button>
+                </div>
+                <div id="upcomingEvents" class="event-list"></div>
+              </section>
+            </div>
+
+            <section class="ai-banner">
+              <div class="ai-spark" aria-hidden="true">✳</div>
+              <div class="ai-banner-copy">
+                <div class="panel-kicker">YOUR GENAI COMPANION</div>
+                <h2>Not sure where to start?</h2>
+                <p>Get a thoughtful nudge for your next open-source contribution.</p>
+              </div>
+              <button type="button" class="button button-dark" id="openAssistant">Ask Contributor Hub <span>→</span></button>
+              <div class="banner-decoration" aria-hidden="true">✳</div>
+            </section>
+          </section>
+
+          <section id="contributionsView" class="view">
+            <div class="page-heading compact-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-dot"></span> OPEN-SOURCE WORK</div>
+                <h1>Your <em>contributions.</em></h1>
+                <p class="heading-subtitle">Track the issues, pull requests, and learning along the way.</p>
+              </div>
+              <button type="button" class="button button-green" id="addContributionButton">＋ <span>Log contribution</span></button>
+            </div>
+            <div class="list-toolbar">
+              <div class="toolbar-count">
+                <b id="contributionCount">0 contributions</b>
+                <span>·</span>
+                <span>your work, all in one place</span>
+              </div>
+              <div class="toolbar-controls">
+                <select id="contributionTypeFilter" class="filter-select" aria-label="Filter by contribution type">
+                  <option value="">All types</option>
+                  <option value="Pull request">Pull request</option>
+                  <option value="Issue">Issue</option>
+                  <option value="Documentation">Documentation</option>
+                  <option value="Other">Other</option>
+                </select>
+                <select id="contributionStatusFilter" class="filter-select" aria-label="Filter by contribution status">
+                  <option value="">All statuses</option>
+                  <option value="Planned">Planned</option>
+                  <option value="In progress">In progress</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Merged">Merged</option>
+                </select>
+                <label class="search-box">
+                  <span aria-hidden="true">⌕</span>
+                  <input id="contributionSearch" type="search" placeholder="Search contributions" aria-label="Search contributions" />
+                </label>
+                <button type="button" id="clearContributionFilters" class="button button-quiet button-small hidden">Clear</button>
+                <button type="button" id="exportContributionsBtn" class="button button-quiet button-small" title="Download contributions as CSV">Export CSV</button>
+              </div>
+            </div>
+            <div id="contributionList" class="records-list"></div>
+          </section>
+
+          <section id="hackathonsView" class="view">
+            <div class="page-heading compact-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-dot orange-dot"></span> BUILD SOMETHING BOLD</div>
+                <h1>Hackathon <em>board.</em></h1>
+                <p class="heading-subtitle">Keep your events, ideas, and team plans moving forward.</p>
+              </div>
+              <button type="button" class="button button-green" id="addHackathonButton">＋ <span>Add hackathon</span></button>
+            </div>
+            <div class="list-toolbar">
+              <div class="toolbar-count">
+                <b id="hackathonCount">0 hackathons</b>
+                <span>·</span>
+                <span>opportunities worth showing up for</span>
+              </div>
+              <div class="toolbar-controls">
+                <select id="hackathonStatusFilter" class="filter-select" aria-label="Filter by hackathon status">
+                  <option value="">All statuses</option>
+                  <option value="Interested">Interested</option>
+                  <option value="Registered">Registered</option>
+                  <option value="Building">Building</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <label class="search-box">
+                  <span aria-hidden="true">⌕</span>
+                  <input id="hackathonSearch" type="search" placeholder="Search hackathons" aria-label="Search hackathons" />
+                </label>
+                <button type="button" id="clearHackathonFilters" class="button button-quiet button-small hidden">Clear</button>
+                <button type="button" id="exportHackathonsBtn" class="button button-quiet button-small" title="Download hackathons as CSV">Export CSV</button>
+              </div>
+            </div>
+            <div id="hackathonList" class="hackathon-grid"></div>
+          </section>
+
+          <footer class="footer">
+            <span>Made for people who build in the open.</span>
+            <div class="footer-links">
+              <button type="button" id="openNotificationsFooter">Webhooks</button>
+              <button type="button" id="openApiDocs">API docs <span>↗</span></button>
+            </div>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="entryDialog" class="modal" aria-labelledby="formTitle">
+      <form id="entryForm">
+        <div class="modal-head">
+          <div>
+            <div class="panel-kicker" id="formKicker">ADD TO YOUR JOURNEY</div>
+            <h2 id="formTitle">Log a contribution</h2>
+          </div>
+          <button class="close-button" type="button" data-close="entryDialog" aria-label="Close">×</button>
+        </div>
+
+        <fieldset id="contributionFields" class="form-fields">
+          <label>Project / repository
+            <input name="project" required maxlength="80" placeholder="e.g. Astro" />
+          </label>
+          <label>Contribution title
+            <input name="title" required maxlength="120" placeholder="e.g. Improve onboarding docs" />
+          </label>
+          <div class="form-row">
+            <label>Type
+              <select name="type">
+                <option>Pull request</option>
+                <option>Issue</option>
+                <option>Documentation</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Status
+              <select name="status">
+                <option>Planned</option>
+                <option>In progress</option>
+                <option>Submitted</option>
+                <option>Merged</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Date
+              <input name="date" type="date" required />
+            </label>
+            <label>Link <span class="optional">OPTIONAL</span>
+              <input name="url" type="url" placeholder="https://github.com/..." />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset id="hackathonFields" class="form-fields hidden" disabled>
+          <label>Hackathon name
+            <input name="name" required maxlength="100" placeholder="e.g. Hack the North" />
+          </label>
+          <div class="form-row">
+            <label>Date or deadline
+              <input name="date" type="date" required />
+            </label>
+            <label>Status
+              <select name="status">
+                <option>Interested</option>
+                <option>Registered</option>
+                <option>Building</option>
+                <option>Submitted</option>
+                <option>Completed</option>
+              </select>
+            </label>
+          </div>
+          <label>Idea or theme
+            <input name="idea" maxlength="140" placeholder="What might you build?" />
+          </label>
+          <label>Event link <span class="optional">OPTIONAL</span>
+            <input name="url" type="url" placeholder="https://..." />
+          </label>
+        </fieldset>
+
+        <div id="entryError" class="form-error" aria-live="polite"></div>
+
+        <div class="modal-actions">
+          <button class="button button-quiet" type="button" data-close="entryDialog">Cancel</button>
+          <button class="button button-green" type="submit" id="saveEntryButton">Save entry <span>→</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="certificateDialog" class="modal certificate-modal" aria-labelledby="certificateTitle">
+      <div class="modal-head">
+        <div>
+          <div class="panel-kicker">GEMINI CERTIFICATE IMPORT</div>
+          <h2 id="certificateTitle">Import a contribution</h2>
+        </div>
+        <button class="close-button" type="button" data-close="certificateDialog" aria-label="Close">×</button>
+      </div>
+      <p class="assistant-intro">Upload a certificate. Gemini will extract its contribution details and add them to your tracker automatically.</p>
+      <label class="upload-label" for="certificateFile">CERTIFICATE FILE <span class="optional">PDF, JPG, PNG, WEBP · MAX 2 MB</span></label>
+      <input id="certificateFile" class="file-input" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />
+      <p class="privacy-note certificate-privacy">The file is sent to Gemini for extraction and is not stored by Contributor Hub. Extracted details are saved to your account automatically.</p>
+      <div id="certificateError" class="form-error" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button class="button button-quiet" type="button" data-close="certificateDialog">Cancel</button>
+        <button class="button button-green" id="extractCertificateButton" type="button">Extract &amp; save <span>→</span></button>
+      </div>
+    </dialog>
+
+    <dialog id="detailDialog" class="modal" aria-labelledby="detailTitle">
+      <div class="modal-head">
+        <div>
+          <div class="panel-kicker" id="detailKicker">RECORD DETAILS</div>
+          <h2 id="detailTitle">Entry details</h2>
+        </div>
+        <button class="close-button" type="button" data-close="detailDialog" aria-label="Close">×</button>
+      </div>
+      <div id="detailBody" class="detail-body"></div>
+      <div class="modal-actions">
+        <button class="button button-quiet" type="button" data-close="detailDialog">Close</button>
+        <button class="button button-quiet" type="button" id="detailDeleteButton">Delete</button>
+        <button class="button button-green" type="button" id="detailEditButton">Edit entry <span>→</span></button>
+      </div>
+    </dialog>
+
+    <dialog id="confirmDialog" class="modal confirm-modal" aria-labelledby="confirmTitle">
+      <div class="modal-head">
+        <div>
+          <div class="panel-kicker">CONFIRM REMOVAL</div>
+          <h2 id="confirmTitle">Delete this entry?</h2>
+        </div>
+        <button class="close-button" type="button" data-close="confirmDialog" aria-label="Close">×</button>
+      </div>
+      <p id="confirmMessage" class="assistant-intro">This record will be permanently removed from your workspace.</p>
+      <div id="confirmError" class="form-error" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button class="button button-quiet" type="button" data-close="confirmDialog">Cancel</button>
+        <button class="button button-danger" type="button" id="confirmDeleteButton">Delete entry</button>
+      </div>
+    </dialog>
+
+    <dialog id="assistantDialog" class="modal assistant-modal" aria-labelledby="assistantTitle">
+      <div class="modal-head">
+        <div>
+          <div class="panel-kicker">GEMINI-POWERED GUIDANCE</div>
+          <h2 id="assistantTitle">Your next contribution</h2>
+        </div>
+        <button class="close-button" type="button" data-close="assistantDialog" aria-label="Close">×</button>
+      </div>
+      <p class="assistant-intro">Tell me what you enjoy building, and I’ll help you find a practical next step without inventing fake repos or deadlines.</p>
+      <div class="chip-row" aria-label="Prompt suggestions">
+        <button type="button" class="prompt-chip" data-prompt="I know JavaScript and React and want to find a beginner-friendly documentation or accessibility contribution.">React &amp; accessibility</button>
+        <button type="button" class="prompt-chip" data-prompt="Based on my tracked contributions and hackathons, what should I focus on next this week?">Next weekly step</button>
+        <button type="button" class="prompt-chip" data-prompt="Help me scope a realistic weekend prototype for my upcoming hackathon.">Scope hackathon idea</button>
+      </div>
+      <label class="assistant-label" for="assistantPrompt">WHAT ARE YOU INTO?</label>
+      <textarea id="assistantPrompt" rows="3" placeholder="I know a little React and want to help with accessibility..."></textarea>
+      <div class="assistant-controls">
+        <span class="privacy-note">Your Gemini key stays on the server.</span>
+        <button type="button" class="button button-green" id="getSuggestion">Get a suggestion <span>→</span></button>
+      </div>
+      <div id="assistantResponse" class="assistant-response hidden" aria-live="polite"></div>
+    </dialog>
+
+    <dialog id="notificationsDialog" class="modal docs-modal" aria-labelledby="notificationsTitle">
+      <div class="modal-head">
+        <div>
+          <div class="panel-kicker">WEBHOOKS &amp; UPDATES</div>
+          <h2 id="notificationsTitle">Recent webhook activity</h2>
+        </div>
+        <button class="close-button" type="button" data-close="notificationsDialog" aria-label="Close">×</button>
+      </div>
+      <p class="assistant-intro">Signed webhook events received at <code>/api/webhooks/updates</code> and outgoing deliveries appear here.</p>
+      <div class="webhook-toolbar">
+        <button type="button" id="testWebhookButton" class="button button-green button-small">Send signed test event</button>
+        <button type="button" id="refreshWebhooksButton" class="button button-quiet button-small">Refresh</button>
+      </div>
+      <div id="webhookStatusMsg" class="form-error" aria-live="polite"></div>
+      <div id="webhookEventsList" class="webhook-list"></div>
+    </dialog>
+
+    <dialog id="workspaceDialog" class="modal" aria-labelledby="workspaceMenuTitle">
+      <div class="modal-head">
+        <div>
+          <div class="panel-kicker">ACCOUNT &amp; SYSTEM HEALTH</div>
+          <h2 id="workspaceMenuTitle">Workspace status</h2>
+        </div>
+        <button class="close-button" type="button" data-close="workspaceDialog" aria-label="Close">×</button>
+      </div>
+      <div id="workspaceAccountSummary" class="account-summary"></div>
+      <div class="apikey-box">
+        <div class="apikey-head">
+          <div>
+            <b>Personal API key</b>
+            <span id="personalApiKeyMeta">Generate a key to call /api/v1/* for your account.</span>
+          </div>
+          <button type="button" class="button button-quiet button-small" id="generateApiKeyButton">Generate key</button>
+        </div>
+        <div id="personalApiKeyReveal" class="apikey-reveal hidden">
+          <code id="personalApiKeyValue"></code>
+          <button type="button" class="button button-green button-small" id="copyApiKeyButton">Copy</button>
+        </div>
+      </div>
+      <div id="workspaceHealthList" class="health-list"></div>
+      <div class="modal-actions">
+        <button type="button" class="button button-quiet" id="refreshHealthButton">Refresh checks</button>
+        <button type="button" class="button button-dark" id="workspaceDocsButton">Open API docs</button>
+      </div>
+    </dialog>
+
+    <dialog id="docsDialog" class="modal docs-modal" aria-labelledby="docsTitle">
+      <div class="modal-head">
+        <div>
+          <div class="panel-kicker">FOR DEVELOPERS</div>
+          <h2 id="docsTitle">API &amp; webhook reference</h2>
+        </div>
+        <button class="close-button" type="button" data-close="docsDialog" aria-label="Close">×</button>
+      </div>
+      <p class="docs-intro">External API routes require an <code>X-API-Key</code> (either a server <code>API_KEYS</code> key—optionally scoped with <code>X-User-Email</code>—or your personal workspace API key). Both the browser app and external API share the same Upstash Redis records.</p>
+
+      <div class="endpoint">
+        <span class="method get">GET</span><code>/api/health</code>
+        <p>Returns service status and boolean readiness checks (<code>200</code>).</p>
+      </div>
+      <div class="endpoint">
+        <span class="method post">POST</span><code>/api/auth/register</code>
+        <p>Create a user account (<code>name</code>, <code>email</code>, <code>password</code> min 8 chars) and start an HTTP-only session (<code>201</code>, or <code>409</code> if email exists). <code>POST /api/auth/login</code> signs in existing users; <code>POST /api/auth/forgot-password</code> &amp; <code>/api/auth/reset-password</code> handle 6-digit email reset codes.</p>
+      </div>
+      <div class="endpoint">
+        <span class="method post">POST</span><code>/api/app/contributions/extract-certificate</code>
+        <p>Signed-in certificate extraction for PDF, JPG, PNG, or WEBP files up to 2 MB. Returns Gemini-suggested fields for review; the contribution is stored only after the user confirms the form.</p>
+      </div>
+      <div class="endpoint">
+        <span class="method get">GET</span><code>/api/v1/contributions</code>
+        <p>List contributions. Supports <code>?q=</code>, <code>?status=</code>, <code>?type=</code>. Get one with <code>/api/v1/contributions/{id}</code> (<code>200</code> or <code>404</code>).</p>
+      </div>
+      <div class="endpoint">
+        <span class="method post">POST</span><code>/api/v1/contributions</code>
+        <p>Create a contribution. JSON requires <code>project</code> and <code>title</code>; optional <code>type</code>, <code>status</code>, <code>date</code> (<code>YYYY-MM-DD</code>), <code>url</code>. Returns <code>201</code>. <code>PUT</code> updates (<code>200</code>) and <code>DELETE</code> removes (<code>200</code>) on <code>/api/v1/contributions/{id}</code>.</p>
+      </div>
+      <div class="endpoint">
+        <span class="method get">GET</span><code>/api/v1/hackathons</code>
+        <p>List hackathons. Supports <code>?q=</code>, <code>?status=</code>. Get one with <code>/api/v1/hackathons/{id}</code>.</p>
+      </div>
+      <div class="endpoint">
+        <span class="method post">POST</span><code>/api/v1/hackathons</code>
+        <p>Create a hackathon. JSON requires <code>name</code>; optional <code>date</code> (<code>YYYY-MM-DD</code>), <code>status</code>, <code>idea</code>, <code>url</code>. Returns <code>201</code>. <code>PUT</code> and <code>DELETE</code> supported on <code>/api/v1/hackathons/{id}</code>.</p>
+      </div>
+      <div class="endpoint">
+        <span class="method get">GET</span><code>/api/v1/webhooks</code>
+        <p>List recent incoming and outgoing webhook events (<code>200</code>).</p>
+      </div>
+      <div class="endpoint">
+        <span class="method post">POST</span><code>/api/webhooks/updates</code>
+        <p>Receive update events. Body requires JSON with non-empty <code>type</code> (plus optional <code>source</code>, <code>summary</code>, <code>data</code>). Sign the raw request body with HMAC-SHA256 using <code>WEBHOOK_SECRET</code> and send <code>X-Webhook-Signature: sha256=&lt;hex&gt;</code>. Returns <code>202</code>, or <code>401</code> on invalid signature.</p>
+      </div>
+      <div class="endpoint">
+        <span class="method post">POST</span><code>/api/assistant</code>
+        <p>Send <code>{ "prompt": "..." }</code> (min 8 chars) to Gemini. Requires signed-in session or <code>X-API-Key</code>. Returns <code>200 { suggestion, model }</code>.</p>
+      </div>
+
+      <div class="docs-example">
+        <div class="panel-kicker">EXAMPLE API REQUEST &amp; WEBHOOK SIGNATURE</div>
+        <pre>curl -H "X-API-Key: $API_KEY" https://your-app.vercel.app/api/v1/contributions
+
+# Sign webhook payload in Node.js:
+sig="sha256=$(node -e "const c=require('crypto');console.log(c.createHmac('sha256',process.env.WEBHOOK_SECRET).update(process.argv[1]).digest('hex'))" '{"type":"contribution.updated","source":"github"}')"
+curl -X POST -H "Content-Type: application/json" -H "X-Webhook-Signature: $sig" \
+  -d '{"type":"contribution.updated","source":"github"}' \
+  https://your-app.vercel.app/api/webhooks/updates</pre>
+      </div>
+      <p class="docs-foot">All errors return JSON <code>{ "error": "..." }</code> with standard HTTP codes (<code>400</code>, <code>401</code>, <code>404</code>, <code>405</code>, <code>409</code>, <code>413</code>, <code>429</code>, <code>502</code>, <code>503</code>). Never put secrets in browser code or commit <code>.env</code>.</p>
+    </dialog>
+
+    <dialog id="loginDialog" class="modal login-modal" aria-labelledby="authHeading">
+      <div class="login-head">
+        <div class="brand login-brand">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="18" height="18"><path d="M16 14v12a8 8 0 0 0 8 8h8" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M32 14v10a10 10 0 0 1-10 10" fill="none" stroke="#93c5fd" stroke-width="3.8" stroke-linecap="round"/><circle cx="16" cy="14" r="4.2" fill="#fff"/><circle cx="32" cy="14" r="4.2" fill="#fbbf24"/><circle cx="32" cy="34" r="4.2" fill="#fff"/></svg></span>
+          <span>Contributor <span class="brand-light">Hub</span></span>
+        </div>
+        <button class="close-button" type="button" id="closeLoginDialog" aria-label="Close">×</button>
+      </div>
+      <div id="authTabs" class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" id="authTabLogin" class="auth-tab active" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" id="authTabRegister" class="auth-tab" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <div class="panel-kicker" id="authKicker">YOUR PRIVATE WORKSPACE</div>
+      <h2 id="authHeading">Welcome back.</h2>
+      <p id="authCopy" class="login-copy">Sign in with your email and password to access your contributions and hackathons.</p>
+
+      <form id="loginForm" class="auth-form">
+        <div id="signupNameWrap" class="auth-field hidden">
+          <label class="login-label" for="signupName">FULL NAME</label>
+          <input id="signupName" name="name" type="text" autocomplete="name" minlength="2" maxlength="60" placeholder="e.g. Aisha Rao" disabled />
+        </div>
+        <div class="auth-field">
+          <label class="login-label" for="authEmail">EMAIL ADDRESS</label>
+          <input id="authEmail" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com" />
+        </div>
+        <div class="auth-field">
+          <div class="login-label-row">
+            <label class="login-label" for="authPassword">PASSWORD</label>
+            <button type="button" id="openForgotPassword" class="text-button forgot-link">Forgot password?</button>
+          </div>
+          <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters" />
+        </div>
+        <div id="signupConfirmWrap" class="auth-field hidden">
+          <label class="login-label" for="signupConfirm">CONFIRM PASSWORD</label>
+          <input id="signupConfirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Re-enter your password" disabled />
+        </div>
+        <div id="loginError" class="login-error" aria-live="polite"></div>
+        <button id="authSubmitButton" class="button button-green login-submit" type="submit">Sign in <span>→</span></button>
+      </form>
+
+      <form id="forgotForm" class="auth-form hidden">
+        <div class="auth-field">
+          <label class="login-label" for="forgotEmail">ACCOUNT EMAIL ADDRESS</label>
+          <input id="forgotEmail" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com" />
+        </div>
+        <div id="forgotError" class="login-error" aria-live="polite"></div>
+        <button id="forgotSubmitButton" class="button button-green login-submit" type="submit">Send 6-digit code <span>→</span></button>
+        <button type="button" id="backToSignIn1" class="button button-quiet login-submit">Back to sign in</button>
+      </form>
+
+      <form id="resetForm" class="auth-form hidden">
+        <div class="auth-field">
+          <label class="login-label" for="resetCode">6-DIGIT VERIFICATION CODE</label>
+          <input id="resetCode" name="code" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" required placeholder="Enter 6-digit code from email" />
+        </div>
+        <div class="auth-field">
+          <label class="login-label" for="resetNewPassword">NEW PASSWORD</label>
+          <input id="resetNewPassword" name="newPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters" />
+        </div>
+        <div class="auth-field">
+          <label class="login-label" for="resetConfirmPassword">CONFIRM NEW PASSWORD</label>
+          <input id="resetConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Re-enter new password" />
+        </div>
+        <div id="resetError" class="login-error" aria-live="polite"></div>
+        <button id="resetSubmitButton" class="button button-green login-submit" type="submit">Reset password &amp; sign in <span>→</span></button>
+        <div class="reset-links">
+          <button type="button" id="resendCodeButton" class="text-button">Resend code</button>
+          <button type="button" id="backToSignIn2" class="text-button">Back to sign in</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- FLOATING VOICE-ENABLED CHATBOT WIDGET -->
+    <div id="chatbotWidget" class="chatbot-widget hidden" aria-live="polite">
+      <div id="chatbotPanel" class="chatbot-panel hidden" role="dialog" aria-label="Contributor Hub Gemini Assistant">
+        <div class="chatbot-header">
+          <div class="chatbot-title-wrap">
+            <span class="chatbot-avatar" aria-hidden="true">✦</span>
+            <div>
+              <b>Contributor Hub Mentor</b>
+              <span>Gemini · Text &amp; Voice</span>
+            </div>
+          </div>
+          <div class="chatbot-header-actions">
+            <button type="button" id="chatClearButton" class="chat-icon-btn" title="Clear conversation" aria-label="Clear conversation">↺</button>
+            <button type="button" id="chatCloseButton" class="chat-icon-btn" title="Minimize chat" aria-label="Minimize chat">×</button>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+          <div class="chat-welcome">
+            <p>Hi! Ask me for open-source contribution ideas, hackathon scoping, or next steps based on your tracked work.</p>
+            <div class="chat-quick-chips">
+              <button type="button" class="prompt-chip chat-chip" data-prompt="Based on my tracked contributions and hackathons, what should I focus on next this week?">Next weekly step</button>
+              <button type="button" class="prompt-chip chat-chip" data-prompt="I know JavaScript and React and want to find a beginner-friendly documentation or accessibility contribution.">React &amp; docs</button>
+              <button type="button" class="prompt-chip chat-chip" data-prompt="Help me scope a realistic weekend prototype for my upcoming hackathon.">Scope hackathon</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="chatVoiceStatus" class="chat-voice-status hidden">
+          <span class="voice-pulse"></span>
+          <span>Listening… speak your question</span>
+          <button type="button" id="chatStopMicButton" class="text-button">Stop</button>
+        </div>
+
+        <form id="chatForm" class="chat-input-bar">
+          <button type="button" id="chatMicButton" class="chat-mic-btn" title="Click to speak" aria-label="Speak your question">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+          </button>
+          <textarea id="chatInput" rows="1" placeholder="Ask or click mic to speak…" aria-label="Message Contributor Hub Mentor"></textarea>
+          <button type="submit" id="chatSendButton" class="button button-green chat-send-btn" aria-label="Send message">→</button>
+        </form>
+      </div>
+
+      <button type="button" id="chatbotToggle" class="chatbot-fab" aria-label="Open Contributor Hub voice &amp; text assistant" title="Ask Contributor Hub (Text &amp; Voice)">
+        <span class="fab-icon">✦</span>
+        <span class="fab-label">Ask Mentor</span>
+      </button>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

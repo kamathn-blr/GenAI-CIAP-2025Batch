@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="chubGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="13" fill="url(#chubGrad)" />
+  <path d="M16 14v12a8 8 0 0 0 8 8h8" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" />
+  <path d="M32 14v10a10 10 0 0 1-10 10" fill="none" stroke="#93c5fd" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="16" cy="14" r="3.6" fill="#ffffff" />
+  <circle cx="32" cy="14" r="3.6" fill="#fbbf24" />
+  <circle cx="32" cy="34" r="3.6" fill="#ffffff" />
+</svg>

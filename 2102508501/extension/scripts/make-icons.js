@@ -1,0 +1,6 @@
+// Tiny PNG writer using only Node built-ins; replace these with Figma exports later.
+const fs = require('fs'), zlib = require('zlib'), path = require('path');
+const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let i = 0; i < 8; i += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+const crc = (buffer) => { let c = 0xffffffff; for (const byte of buffer) c = crcTable[(c ^ byte) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const chunk = (type, data) => { const name = Buffer.from(type), out = Buffer.alloc(data.length + 12); out.writeUInt32BE(data.length, 0); name.copy(out, 4); data.copy(out, 8); out.writeUInt32BE(crc(Buffer.concat([name, data])), data.length + 8); return out; };
+for (const size of [16, 48, 128]) { const raw = Buffer.alloc((size * 4 + 1) * size); for (let y = 0; y < size; y += 1) { raw[y * (size * 4 + 1)] = 0; for (let x = 0; x < size; x += 1) raw.writeUInt32BE(0x2563ebff, y * (size * 4 + 1) + 1 + x * 4); } const head = Buffer.alloc(13); head.writeUInt32BE(size, 0); head.writeUInt32BE(size, 4); head[8] = 8; head[9] = 6; const png = Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]), chunk('IHDR', head), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]); fs.writeFileSync(path.join(__dirname, '..', 'icons', `icon${size}.png`), png); }

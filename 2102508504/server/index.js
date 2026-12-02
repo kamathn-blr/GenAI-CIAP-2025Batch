@@ -25,7 +25,7 @@ const prod=process.env.NODE_ENV==='production';
 if(prod&&(!process.env.JWT_SECRET||process.env.JWT_SECRET.length<32))throw new Error('JWT_SECRET (32+ characters) is required in production.');
 if(prod&&/^(replace|change|example|your-)/i.test(process.env.JWT_SECRET||''))throw new Error('Replace the sample JWT_SECRET before production startup.');
 if(prod){try{const origin=new URL(process.env.APP_ORIGIN);if(origin.protocol!=='https:'||origin.origin!==process.env.APP_ORIGIN)throw new Error()}catch{throw new Error('APP_ORIGIN must be the exact HTTPS origin of this application in production.')}}
-// SMTP is temporarily optional for the faculty review deployment.
+if(prod&&(!process.env.SMTP_HOST||!process.env.MAIL_FROM))throw new Error('SMTP_HOST and MAIL_FROM are required in production for activation and reset links.');
 app.disable('x-powered-by');app.set('trust proxy',Number(process.env.TRUST_PROXY||0));
 app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],styleSrc:["'self'","'unsafe-inline'",'https://fonts.googleapis.com'],fontSrc:["'self'",'https://fonts.gstatic.com','data:'],scriptSrc:["'self'"],imgSrc:["'self'",'data:'],connectSrc:["'self'"],objectSrc:["'none'"],frameAncestors:["'none'"]}}}));
 if(process.env.APP_ORIGIN)app.use(cors({origin:process.env.APP_ORIGIN,credentials:true}));
@@ -61,5 +61,4 @@ app.get('*path',(req,res)=>res.sendFile(join(root,'../public/index.html')));
 app.use((err,req,res,next)=>{if(err instanceof z.ZodError)return res.status(400).json({error:'Request validation failed',details:err.issues.map(i=>({path:i.path.join('.'),message:i.message}))});if(err.type==='entity.too.large')return res.status(413).json({error:'Request body is too large.'});if(err instanceof SyntaxError&&'body'in err)return res.status(400).json({error:'Malformed JSON request.'});if(err.code===11000)return res.status(409).json({error:'A record with this identifier already exists.'});if(err.name==='CastError')return res.status(400).json({error:'Invalid identifier.'});if(prod)console.error('Request failed',err.name,err.code||'');else console.error(err);res.status(500).json({error:prod?'Something went wrong':'Request failed'});});
 
 export async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required. Configure MongoDB before starting the application.');await mongoose.connect(process.env.MONGODB_URI);await Promise.all(Object.values(mongoose.models).map(m=>m.init()));const port=Number(process.env.PORT||3000);const server=app.listen(port,'0.0.0.0',()=>console.log(`CampusVoice listening on ${port}`));const shutdown=()=>{server.close(()=>mongoose.disconnect().finally(()=>process.exit(0)));setTimeout(()=>process.exit(1),10000).unref()};process.once('SIGTERM',shutdown);process.once('SIGINT',shutdown);return server;}
-if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1])start().catch(err=>{console.error('CampusVoice startup failed:',err.name,err.message);process.exit(1);});
-export { app };
+if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1])start().catch(err=>{console.error('CampusVoice startup failed:',err.name);process.exit(1);});

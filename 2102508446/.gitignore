@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.sqlite3
+*.db
+instance/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment variables & secrets
+# Keep only the explicitly safe template files under version control.
+.env*
+!.env.example
+supabase/.env
+supabase/functions/.env
+supabase/.temp/
+
+# IDE & OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Generated deployment/build artifacts and logs
+.vercel/
+.next/
+build/
+*.log

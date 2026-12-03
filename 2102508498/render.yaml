@@ -1,0 +1,40 @@
+# Render Blueprint Specification for MyFitSync Backend
+services:
+  - type: web
+    name: myfitsync-backend
+    env: python
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: "pip install --upgrade pip && pip install -r requirements.txt && alembic upgrade head"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 4"
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false # Set in Render Dashboard: Supabase PostgreSQL connection string
+      - key: DB_SSLMODE
+        value: require
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: ALLOWED_ORIGINS
+        value: "https://my-fit-sync.vercel.app,https://myfitsync.vercel.app,http://localhost:3000,http://localhost:5173"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: COACH_CRISIS_MESSAGE
+        sync: false
+      - key: COACH_ENABLED
+        value: "false"
+      - key: COACH_MODEL
+        value: qwen/qwen3.8-27b
+      - key: COACH_MAX_TOKENS
+        value: "600"
+      - key: COACH_DAILY_LIMIT
+        value: "20"
+      - key: COACH_GLOBAL_DAILY_LIMIT
+        value: "1000"

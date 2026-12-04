@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* ─── Default (Zinc Dark) ───────────────────────────────────────────── */
+:root,
+[data-theme="zinc"] {
+  --bg-app: #09090b;
+  --bg-header: #09090b;
+  --bg-panel: #09090b;
+  --bg-surface: #121215;
+  --bg-card: #18181b;
+  --bg-code: #050507;
+  --border-app: #27272a;
+  --border-muted: #1f1f23;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --input-bg: #121215;
+  --btn-primary-bg: #fafafa;
+  --btn-primary-text: #09090b;
+}
+
+/* ─── Obsidian Black ────────────────────────────────────────────────── */
+[data-theme="obsidian"] {
+  --bg-app: #000000;
+  --bg-header: #000000;
+  --bg-panel: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-card: #0e0e10;
+  --bg-code: #050505;
+  --border-app: #1c1c1f;
+  --border-muted: #141416;
+  --text-primary: #ffffff;
+  --text-secondary: #999999;
+  --text-muted: #666666;
+  --input-bg: #08080a;
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #000000;
+}
+
+/* ─── Slate Dark ────────────────────────────────────────────────────── */
+[data-theme="slate"] {
+  --bg-app: #0b1120;
+  --bg-header: #0b1120;
+  --bg-panel: #0b1120;
+  --bg-surface: #0f172a;
+  --bg-card: #1e293b;
+  --bg-code: #060913;
+  --border-app: #334155;
+  --border-muted: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --input-bg: #0f172a;
+  --btn-primary-bg: #f8fafc;
+  --btn-primary-text: #0f172a;
+}
+
+/* ─── Crisp Light (High Contrast, Clean Text) ────────────────────────── */
+[data-theme="light"] {
+  --bg-app: #f8fafc;
+  --bg-header: #ffffff;
+  --bg-panel: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-code: #f1f5f9;
+  --border-app: #e2e8f0;
+  --border-muted: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --input-bg: #ffffff;
+  --btn-primary-bg: #0f172a;
+  --btn-primary-text: #ffffff;
+}
+
+/* ─── Accents ───────────────────────────────────────────────────────── */
+:root,
+[data-accent="emerald"] {
+  --accent-color: #34d399;
+  --accent-text: #059669;
+  --accent-bg: rgba(16, 185, 129, 0.12);
+  --accent-border: rgba(16, 185, 129, 0.3);
+}
+
+[data-accent="blue"] {
+  --accent-color: #60a5fa;
+  --accent-text: #2563eb;
+  --accent-bg: rgba(59, 130, 246, 0.12);
+  --accent-border: rgba(59, 130, 246, 0.3);
+}
+
+[data-accent="amber"] {
+  --accent-color: #fbbf24;
+  --accent-text: #d97706;
+  --accent-bg: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.3);
+}
+
+[data-accent="rose"] {
+  --accent-color: #fb7185;
+  --accent-text: #e11d48;
+  --accent-bg: rgba(244, 63, 94, 0.12);
+  --accent-border: rgba(244, 63, 94, 0.3);
+}
+
+[data-accent="monochrome"] {
+  --accent-color: #e4e4e7;
+  --accent-text: #71717a;
+  --accent-bg: rgba(113, 113, 122, 0.15);
+  --accent-border: rgba(113, 113, 122, 0.3);
+}
+
+[data-theme="light"][data-accent="monochrome"] {
+  --accent-color: #18181b;
+  --accent-text: #18181b;
+  --accent-bg: rgba(24, 24, 27, 0.08);
+  --accent-border: rgba(24, 24, 27, 0.2);
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "Fira Code", monospace;
+}
+
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100dvh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-app);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Code block styling */
+pre, code, textarea.code-input {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* ─── Professional Media Queries & Responsive Utilities ─────────────── */
+
+/* Utility: hide scrollbars for horizontal tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 1. Mobile Devices (< 640px) */
+@media (max-width: 639px) {
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Safe area padding for phones with bottom bars / notches */
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  /* Compact padding for cards on mobile */
+  .mobile-compact-p {
+    padding: 0.75rem !important;
+  }
+}
+
+/* 2. Small Tablets & Phones in Landscape (640px - 767px) */
+@media (min-width: 640px) and (max-width: 767px) {
+  .tablet-compact {
+    gap: 0.5rem;
+  }
+}
+
+/* 3. Tablets (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tablet-scroll {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 4. Touch Screen Device Accessibility (Phones, Tablets, Touch Laptops) */
+@media (hover: none) and (pointer: coarse) {
+  /* Ensure comfortable touch targets without awkward accidental mis-taps */
+  button:not(.small-target),
+  select,
+  a {
+    min-height: 32px;
+  }
+
+  /* Prevent sticky hover colors on touch taps */
+  button:active {
+    opacity: 0.75;
+  }
+}
+
+/* 5. Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 6. Print Styles for Clean Code & Explanation Exports */
+@media print {
+  header,
+  .no-print,
+  button,
+  .mobile-tabs {
+    display: none !important;
+  }
+
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .print-expand {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+}

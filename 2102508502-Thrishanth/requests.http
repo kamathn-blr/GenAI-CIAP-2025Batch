@@ -1,0 +1,175 @@
+@base = http://localhost:3000/api/v1
+@key = ciap_live_REPLACE_ME
+@ticket = REPLACE_TICKET_ID
+@webhook = REPLACE_WEBHOOK_ID
+@apiKeyId = REPLACE_API_KEY_ID
+
+### Public health alias
+GET http://localhost:3000/api/health
+
+### Public information-backed chat UI endpoint
+POST http://localhost:3000/api/chat
+Content-Type: application/json
+
+{"question":"How do I apply for a scholarship?","history":[]}
+
+### Login (set cookie in browser/client)
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{"email":"admin@northstar.edu","password":"SET_DEMO_SEED_PASSWORD"}
+
+### Logout
+POST http://localhost:3000/api/auth/logout
+
+### Public info page data
+GET http://localhost:3000/api/info/departments
+
+### Public health
+GET http://localhost:3000/api/v1/health
+
+### Public health
+GET {{base}}/health
+
+### Public OpenAPI document
+GET {{base}}/openapi.json
+
+### Ask grounded question (chat:write)
+POST {{base}}/chat
+Authorization: Bearer {{key}}
+Content-Type: application/json
+
+{"question":"How can I apply for a scholarship?","history":[]}
+
+### List/search FAQs (kb:read)
+GET {{base}}/faqs?q=scholarship&category=Scholarships&page=1&limit=10
+Authorization: Bearer {{key}}
+
+### Read a FAQ (kb:read)
+GET {{base}}/faqs/REPLACE_ENTRY_ID
+Authorization: Bearer {{key}}
+
+### Departments, programs, calendar and contacts (kb:read)
+GET {{base}}/departments
+Authorization: Bearer {{key}}
+
+### Programs with fees (kb:read)
+GET {{base}}/programs
+Authorization: Bearer {{key}}
+
+### Academic calendar (kb:read)
+GET {{base}}/calendar
+Authorization: Bearer {{key}}
+
+### Campus contacts (kb:read)
+GET {{base}}/contacts
+Authorization: Bearer {{key}}
+
+### Create support ticket (tickets:write)
+POST {{base}}/tickets
+Authorization: Bearer {{key}}
+Content-Type: application/json
+
+{"subject":"Residence Wi-Fi issue","description":"Wi-Fi disconnects every evening in my room."}
+
+### List tickets (tickets:read)
+GET {{base}}/tickets?page=1&limit=20
+Authorization: Bearer {{key}}
+
+### Read ticket (tickets:read)
+GET {{base}}/tickets/{{ticket}}
+Authorization: Bearer {{key}}
+
+### Update ticket (admin, tickets:write)
+PATCH {{base}}/tickets/{{ticket}}
+Authorization: Bearer {{key}}
+Content-Type: application/json
+
+{"status":"IN_PROGRESS","response":"We are reviewing your request."}
+
+### Draft ticket reply (admin, tickets:write)
+POST {{base}}/tickets/{{ticket}}/draft-reply
+Authorization: Bearer {{key}}
+
+### List API keys (admin, webhooks:manage)
+GET {{base}}/api-keys
+Authorization: Bearer {{key}}
+
+### Create API key (admin, webhooks:manage)
+POST {{base}}/api-keys
+Authorization: Bearer {{key}}
+Content-Type: application/json
+
+{"name":"Integration demo","scopes":["kb:read","tickets:read"]}
+
+### Revoke API key (admin, webhooks:manage)
+DELETE {{base}}/api-keys/{{apiKeyId}}
+Authorization: Bearer {{key}}
+
+### List webhooks (admin, webhooks:manage)
+GET {{base}}/webhooks
+Authorization: Bearer {{key}}
+
+### Subscribe webhook (admin, webhooks:manage)
+POST {{base}}/webhooks
+Authorization: Bearer {{key}}
+Content-Type: application/json
+
+{"url":"https://receiver.example/events","events":["ticket.created","ticket.triaged","webhook.test"]}
+
+### Deactivate webhook (admin, webhooks:manage)
+DELETE {{base}}/webhooks/{{webhook}}
+Authorization: Bearer {{key}}
+
+### Read a webhook subscription (admin, webhooks:manage)
+GET {{base}}/webhooks/{{webhook}}
+Authorization: Bearer {{key}}
+
+### Send webhook test (admin, webhooks:manage)
+POST {{base}}/webhooks/{{webhook}}/test
+Authorization: Bearer {{key}}
+
+### Webhook delivery log (admin, webhooks:manage)
+GET {{base}}/webhooks/{{webhook}}/deliveries?page=1&limit=20
+Authorization: Bearer {{key}}
+
+### Incoming webhook (sign raw body using WEBHOOK_SIGNING_FALLBACK_SECRET)
+POST {{base}}/webhooks/incoming
+Content-Type: application/json
+X-Webhook-Timestamp: REPLACE_UNIX_TIMESTAMP
+X-Webhook-Signature: sha256=REPLACE_HMAC
+
+{"id":"evt_external_001","type":"webhook.test","createdAt":"2026-11-26T00:00:00Z","apiVersion":"v1","data":{"message":"hello"}}
+
+### Retry pending webhook deliveries (Vercel Cron only)
+GET http://localhost:3000/api/cron/retry-webhooks
+Authorization: Bearer REPLACE_CRON_SECRET
+
+### List knowledge base entries as admin (cookie session)
+GET {{base}}/admin/kb
+Cookie: ciap_session=REPLACE_SESSION_COOKIE
+
+### Add an entry (admin, cookie session)
+POST {{base}}/admin/kb
+Cookie: ciap_session=REPLACE_SESSION_COOKIE
+Content-Type: application/json
+
+{"title":"Scholarship deadline","content":"Apply by June 30.","category":"Scholarships"}
+
+### Generate FAQ entries from policy (admin, cookie session)
+POST {{base}}/admin/kb
+Cookie: ciap_session=REPLACE_SESSION_COOKIE
+Content-Type: application/json
+
+{"policyText":"Students can apply for need-based aid by submitting the funding form before June 30."}
+
+### Update knowledge entry (admin, cookie session)
+PATCH {{base}}/admin/kb/REPLACE_ENTRY_ID
+Cookie: ciap_session=REPLACE_SESSION_COOKIE
+Content-Type: application/json
+
+{"published":false}
+
+### Delete knowledge entry (admin, cookie session)
+DELETE {{base}}/admin/kb/REPLACE_ENTRY_ID
+Cookie: ciap_session=REPLACE_SESSION_COOKIE

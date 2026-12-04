@@ -1,8 +1,0 @@
-fastapi
-uvicorn
-groq
-google-genai
-google-generativeai
-python-dotenv
-pydantic
-requests

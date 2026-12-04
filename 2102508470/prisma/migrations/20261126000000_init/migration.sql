@@ -1,0 +1,302 @@
+-- CreateSchema
+CREATE SCHEMA IF NOT EXISTS "public";
+
+-- CreateEnum
+CREATE TYPE "JobStatus" AS ENUM ('QUEUED', 'RESEARCHING', 'PLANNING', 'WRITING', 'VALIDATING_CODE', 'REVIEWING', 'COMPLETED', 'COMPLETED_WITH_WARNINGS', 'FAILED');
+
+-- CreateEnum
+CREATE TYPE "ContentType" AS ENUM ('BLOG', 'TUTORIAL');
+
+-- CreateEnum
+CREATE TYPE "ToneType" AS ENUM ('DIDACTIC', 'CONVERSATIONAL', 'ENTERPRISE_ARCHITECTURAL');
+
+-- CreateEnum
+CREATE TYPE "OutboxStatus" AS ENUM ('PENDING', 'PROCESSING', 'DISPATCHED', 'FAILED');
+
+-- CreateEnum
+CREATE TYPE "WebhookDeliveryStatus" AS ENUM ('PENDING', 'IN_FLIGHT', 'SUCCESS', 'FAILED_RETRYABLE', 'EXHAUSTED');
+
+-- CreateEnum
+CREATE TYPE "IdempotencyStatus" AS ENUM ('IN_PROGRESS', 'COMPLETED', 'FAILED');
+
+-- CreateTable
+CREATE TABLE "users" (
+    "id" UUID NOT NULL,
+    "email" TEXT NOT NULL,
+    "name" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "users_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "api_keys" (
+    "id" UUID NOT NULL,
+    "userId" UUID NOT NULL,
+    "name" TEXT NOT NULL,
+    "keyPrefix" TEXT NOT NULL,
+    "keyHash" TEXT NOT NULL,
+    "scopes" TEXT[] DEFAULT ARRAY['generate:write', 'generate:read', 'articles:read']::TEXT[],
+    "lastUsedAt" TIMESTAMP(3),
+    "expiresAt" TIMESTAMP(3),
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "requestCount" INTEGER NOT NULL DEFAULT 0,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "api_keys_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "generation_jobs" (
+    "id" UUID NOT NULL,
+    "userId" UUID NOT NULL,
+    "apiKeyId" UUID,
+    "threadId" TEXT NOT NULL,
+    "topic" TEXT NOT NULL,
+    "contentType" "ContentType" NOT NULL DEFAULT 'TUTORIAL',
+    "targetAudience" TEXT NOT NULL DEFAULT 'Intermediate',
+    "tone" "ToneType" NOT NULL DEFAULT 'DIDACTIC',
+    "targetWordCount" INTEGER NOT NULL DEFAULT 2500,
+    "primaryLanguage" TEXT,
+    "frameworks" TEXT[] DEFAULT ARRAY[]::TEXT[],
+    "additionalGuidelines" TEXT,
+    "status" "JobStatus" NOT NULL DEFAULT 'QUEUED',
+    "progress" INTEGER NOT NULL DEFAULT 0,
+    "revisionCount" INTEGER NOT NULL DEFAULT 0,
+    "errorMessage" TEXT,
+    "startedAt" TIMESTAMP(3),
+    "completedAt" TIMESTAMP(3),
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "generation_jobs_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "generation_events" (
+    "id" UUID NOT NULL,
+    "jobId" UUID NOT NULL,
+    "agentName" TEXT NOT NULL,
+    "eventType" TEXT NOT NULL,
+    "stateSnapshot" JSONB,
+    "inputTokens" INTEGER,
+    "outputTokens" INTEGER,
+    "durationMs" INTEGER,
+    "errorMessage" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "generation_events_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "articles" (
+    "id" UUID NOT NULL,
+    "jobId" UUID NOT NULL,
+    "userId" UUID NOT NULL,
+    "title" TEXT NOT NULL,
+    "slug" TEXT NOT NULL,
+    "summary" TEXT NOT NULL,
+    "metaDescription" TEXT NOT NULL,
+    "contentMarkdown" TEXT NOT NULL,
+    "tags" TEXT[],
+    "qualityScore" INTEGER NOT NULL,
+    "qualityReport" JSONB NOT NULL,
+    "groundingMetadata" JSONB,
+    "wordCount" INTEGER NOT NULL,
+    "readingTimeMinutes" INTEGER NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "articles_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "idempotency_records" (
+    "id" UUID NOT NULL,
+    "userId" UUID NOT NULL,
+    "key" TEXT NOT NULL,
+    "requestHash" TEXT NOT NULL,
+    "ownershipToken" UUID NOT NULL,
+    "status" "IdempotencyStatus" NOT NULL DEFAULT 'IN_PROGRESS',
+    "statusCode" INTEGER,
+    "responseBody" JSONB,
+    "leaseExpiresAt" TIMESTAMP(3) NOT NULL,
+    "expiresAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "idempotency_records_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "outbox_events" (
+    "id" UUID NOT NULL,
+    "aggregateType" TEXT NOT NULL,
+    "aggregateId" UUID NOT NULL,
+    "eventType" TEXT NOT NULL,
+    "payload" JSONB NOT NULL,
+    "status" "OutboxStatus" NOT NULL DEFAULT 'PENDING',
+    "retryCount" INTEGER NOT NULL DEFAULT 0,
+    "lockedAt" TIMESTAMP(3),
+    "lockedBy" TEXT,
+    "leaseExpiresAt" TIMESTAMP(3),
+    "dispatchedAt" TIMESTAMP(3),
+    "errorMessage" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "outbox_events_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "webhook_endpoints" (
+    "id" UUID NOT NULL,
+    "userId" UUID NOT NULL,
+    "url" TEXT NOT NULL,
+    "secretCiphertext" TEXT NOT NULL,
+    "secretIv" TEXT NOT NULL,
+    "secretTag" TEXT NOT NULL,
+    "nextSecretCiphertext" TEXT,
+    "nextSecretIv" TEXT,
+    "nextSecretTag" TEXT,
+    "nextSecretExpiresAt" TIMESTAMP(3),
+    "description" TEXT,
+    "eventTypes" TEXT[] DEFAULT ARRAY['job.completed', 'job.failed']::TEXT[],
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "webhook_endpoints_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "webhook_deliveries" (
+    "id" UUID NOT NULL,
+    "deliveryId" UUID NOT NULL,
+    "outboxEventId" UUID NOT NULL,
+    "webhookId" UUID NOT NULL,
+    "jobId" UUID NOT NULL,
+    "eventType" TEXT NOT NULL,
+    "payload" JSONB NOT NULL,
+    "httpStatus" INTEGER,
+    "responseBody" VARCHAR(4096),
+    "errorMessage" TEXT,
+    "attemptCount" INTEGER NOT NULL DEFAULT 0,
+    "maxAttempts" INTEGER NOT NULL DEFAULT 3,
+    "status" "WebhookDeliveryStatus" NOT NULL DEFAULT 'PENDING',
+    "claimToken" UUID,
+    "lockedAt" TIMESTAMP(3),
+    "lockedBy" TEXT,
+    "leaseExpiresAt" TIMESTAMP(3),
+    "scheduledAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "attemptedAt" TIMESTAMP(3),
+    "completedAt" TIMESTAMP(3),
+    "nextRetryAt" TIMESTAMP(3),
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "webhook_deliveries_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateIndex
+CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "api_keys_keyHash_key" ON "api_keys"("keyHash");
+
+-- CreateIndex
+CREATE INDEX "api_keys_userId_isActive_idx" ON "api_keys"("userId", "isActive");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "generation_jobs_threadId_key" ON "generation_jobs"("threadId");
+
+-- CreateIndex
+CREATE INDEX "generation_jobs_userId_status_idx" ON "generation_jobs"("userId", "status");
+
+-- CreateIndex
+CREATE INDEX "generation_jobs_createdAt_idx" ON "generation_jobs"("createdAt");
+
+-- CreateIndex
+CREATE INDEX "generation_events_jobId_createdAt_idx" ON "generation_events"("jobId", "createdAt");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "articles_jobId_key" ON "articles"("jobId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "articles_slug_key" ON "articles"("slug");
+
+-- CreateIndex
+CREATE INDEX "articles_userId_idx" ON "articles"("userId");
+
+-- CreateIndex
+CREATE INDEX "articles_slug_idx" ON "articles"("slug");
+
+-- CreateIndex
+CREATE INDEX "idempotency_records_expiresAt_idx" ON "idempotency_records"("expiresAt");
+
+-- CreateIndex
+CREATE INDEX "idempotency_records_status_leaseExpiresAt_idx" ON "idempotency_records"("status", "leaseExpiresAt");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "idempotency_records_userId_key_key" ON "idempotency_records"("userId", "key");
+
+-- CreateIndex
+CREATE INDEX "outbox_events_status_leaseExpiresAt_idx" ON "outbox_events"("status", "leaseExpiresAt");
+
+-- CreateIndex
+CREATE INDEX "outbox_events_createdAt_idx" ON "outbox_events"("createdAt");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "outbox_events_aggregateId_eventType_key" ON "outbox_events"("aggregateId", "eventType");
+
+-- CreateIndex
+CREATE INDEX "webhook_endpoints_userId_isActive_idx" ON "webhook_endpoints"("userId", "isActive");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "webhook_deliveries_deliveryId_key" ON "webhook_deliveries"("deliveryId");
+
+-- CreateIndex
+CREATE INDEX "webhook_deliveries_webhookId_status_idx" ON "webhook_deliveries"("webhookId", "status");
+
+-- CreateIndex
+CREATE INDEX "webhook_deliveries_status_nextRetryAt_leaseExpiresAt_idx" ON "webhook_deliveries"("status", "nextRetryAt", "leaseExpiresAt");
+
+-- CreateIndex
+CREATE INDEX "webhook_deliveries_jobId_idx" ON "webhook_deliveries"("jobId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "webhook_deliveries_outboxEventId_webhookId_key" ON "webhook_deliveries"("outboxEventId", "webhookId");
+
+-- AddForeignKey
+ALTER TABLE "api_keys" ADD CONSTRAINT "api_keys_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "generation_jobs" ADD CONSTRAINT "generation_jobs_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "generation_jobs" ADD CONSTRAINT "generation_jobs_apiKeyId_fkey" FOREIGN KEY ("apiKeyId") REFERENCES "api_keys"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "generation_events" ADD CONSTRAINT "generation_events_jobId_fkey" FOREIGN KEY ("jobId") REFERENCES "generation_jobs"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "articles" ADD CONSTRAINT "articles_jobId_fkey" FOREIGN KEY ("jobId") REFERENCES "generation_jobs"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "articles" ADD CONSTRAINT "articles_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "idempotency_records" ADD CONSTRAINT "idempotency_records_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "webhook_endpoints" ADD CONSTRAINT "webhook_endpoints_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "webhook_deliveries" ADD CONSTRAINT "webhook_deliveries_outboxEventId_fkey" FOREIGN KEY ("outboxEventId") REFERENCES "outbox_events"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "webhook_deliveries" ADD CONSTRAINT "webhook_deliveries_webhookId_fkey" FOREIGN KEY ("webhookId") REFERENCES "webhook_endpoints"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "webhook_deliveries" ADD CONSTRAINT "webhook_deliveries_jobId_fkey" FOREIGN KEY ("jobId") REFERENCES "generation_jobs"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+

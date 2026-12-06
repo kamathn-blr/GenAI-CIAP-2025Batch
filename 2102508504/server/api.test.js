@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { Response, SubmissionTracker } from './models/index.js';
 import { requireAuth, requireRole } from './middleware/auth.js';
+import { ratingValues } from './services/analytics.js';
 
 test('anonymous response schema has no identity field and tracker blocks duplicates', () => {
   assert.equal(Response.schema.path('student'), undefined);
@@ -29,4 +30,19 @@ test('demo seeder refuses production mode', () => {
   const result=spawnSync(process.execPath,['server/seedDemo.js'],{env:{...process.env,NODE_ENV:'production'},encoding:'utf8'});
   assert.notEqual(result.status,0);
   assert.match(result.stderr,/Demo seeding is disabled in production/);
+});
+
+
+test('analytics averages only answers to rating questions', () => {
+  const survey = { questions: [
+    { _id: 'rating-1', type: 'rating' },
+    { _id: 'choice-1', type: 'multiple_choice' },
+    { _id: 'text-1', type: 'open_text' }
+  ] };
+  const responses = [{ answers: [
+    { questionId: 'rating-1', value: 4 },
+    { questionId: 'choice-1', value: '5' },
+    { questionId: 'text-1', value: '3' }
+  ] }];
+  assert.deepEqual(ratingValues(survey, responses), [4]);
 });

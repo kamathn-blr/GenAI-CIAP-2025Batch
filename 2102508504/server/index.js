@@ -20,7 +20,7 @@ import facultyRouter from './routes/faculty.js';
 import adminRouter from './routes/admin.js';
 
 const root=dirname(fileURLToPath(import.meta.url));
-const app=express();
+export const app=express();
 const prod=process.env.NODE_ENV==='production';
 if(prod&&(!process.env.JWT_SECRET||process.env.JWT_SECRET.length<32))throw new Error('JWT_SECRET (32+ characters) is required in production.');
 if(prod&&/^(replace|change|example|your-)/i.test(process.env.JWT_SECRET||''))throw new Error('Replace the sample JWT_SECRET before production startup.');
@@ -35,6 +35,7 @@ app.use('/api',(req,res,next)=>{res.set('Cache-Control','no-store');next()});
 const asyncRoute=fn=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 
 app.get('/api/health',(req,res)=>res.json({status:'ok'}));
+app.get('/api/health/ready',(req,res)=>{if(mongoose.connection.readyState!==1)return res.status(503).json({status:'not_ready',database:'disconnected'});return res.json({status:'ready',database:'connected'});});
 app.use('/api/auth',authRouter);
 app.use('/api',requireAuth);
 app.get('/api/overview',asyncRoute(async(req,res)=>{

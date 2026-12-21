@@ -1,0 +1,24 @@
+## 7. Documentation & Standard API Communication Practices
+
+CampusFix maintains structured API documentation in `API_DOCUMENTATION.md` alongside an interactive **API & Webhooks Developer Console** at `/admin/developers`, following standard RESTful HTTP communication, schema validation, authentication, and error-handling practices.
+
+### 7.1 API Documentation Coverage (`API_DOCUMENTATION.md`)
+- **Complete Endpoint Reference:** Documents request headers, parameters, and JSON request/response examples for complaints (`GET /api/complaints`, `POST /api/complaints`, `GET /api/complaints/[id]`, `PATCH /api/complaints/[id]/status`, `POST /api/complaints/[id]/assign`), analytics (`GET /api/analytics`), AI triage (`POST /api/ai/analyze`), developer API keys (`/api/keys`, `/api/keys/[id]`), webhooks (`/api/webhooks/subscribe`, `/api/webhooks/manage`, `/api/webhooks/test-receiver`), and authentication/account routes (`/api/auth/*`, `/api/admin/reset-link`).
+- **Filtering & Pagination Contract:** Documents standard query parameters (`status`, `category`, `priority`, `building`, `search`, `page`, `limit`) and the uniform `{ data, pagination }` response envelope (`total`, `page`, `limit`, `totalPages`, `hasNextPage`).
+- **Webhook Guide:** Documents subscribed event types (`complaint.submitted`, `complaint.assigned`, `complaint.status_updated`, `complaint.resolved`), SSRF protection rules, payload structure, and HMAC SHA-256 verification.
+
+### 7.2 Authentication & Key Security
+- **API Key Headers (`src/lib/api-auth.ts`):** External clients authenticate using `Authorization: Bearer <api_key>` or `X-API-Key: <api_key>`.
+- **SHA-256 Key Hashing:** Generated keys (`cmp_live_*`) are hashed with SHA-256 (`hashApiKey`) before database storage (`api_keys.key_hash`); raw keys are returned once at creation and never exposed again.
+- **Session & Role Guards (`src/lib/auth-guard.ts`):** Internal routes verify Supabase HTTP-only session cookies and enforce `student`, `staff`, and `admin` permissions alongside the IST-2025 USN allowlist.
+
+### 7.3 HTTP Semantics, Validation & Error Format
+- **REST Verbs & Status Codes:** Uses standard methods (`GET`, `POST`, `PATCH`, `DELETE`) and semantic status codes:
+  - `200 OK` (Success), `201 Created` (Resource created)
+  - `400 Bad Request` (Validation error), `401 Unauthorized` (Missing/invalid key or session), `403 Forbidden` (Role/allowlist denied), `404 Not Found` (Missing resource), `429 Too Many Requests` (Rate limit), `500`/`502` (Server/upstream error)
+- **Schema Validation (`src/lib/validations.ts`):** Incoming JSON payloads are validated with Zod schemas (`CreateComplaintSchema`, `UpdateStatusSchema`, etc.) before persistence.
+- **Standardized JSON Error Envelope (`apiErrorResponse`):** Errors return a consistent `{ "error": { "code", "message", "details", "timestamp" } }` JSON structure with explicit HTTP status codes.
+
+### 7.4 Webhook Signing & Transport Safety (`src/lib/webhooks.ts`)
+- **HMAC-SHA256 Signatures:** Outbound webhook requests send `Content-Type: application/json`, `User-Agent: CampusFix-Webhook-Dispatcher/1.0`, `X-Webhook-Event`, `X-Webhook-Delivery`, `X-Webhook-Timestamp`, and `X-Webhook-Signature: sha256=<hmac>`, verified with `crypto.timingSafeEqual`.
+- **SSRF & Timeout Guards:** `validateWebhookUrl` restricts endpoints to `http:`/`https:`, blocks cloud metadata and private/loopback networks in production, and applies a 5-second `AbortController` delivery timeout with audit logging.

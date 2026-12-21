@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Import · Expense Coach{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Import a bank statement</h1></div>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}<div class="card">Imported <b>{{ result.saved }}</b> expense(s).
+  {% if result.dup %}Skipped {{ result.dup }} already in your history. {% endif %}
+  {% if result.rej %}{{ result.rej }} row(s) were rejected. {% endif %}
+  <a href="/history?month=all">See History</a>.</div>{% endif %}
+
+{% if stage == 'upload' %}
+<div class="card">
+  <p class="muted">Upload a CSV exported from your bank (max {{ max_mb }} MB, {{ max_rows }} rows). Nothing is saved until you review and confirm on the next screen. Only money going out is imported. Rows are labelled Need or Want automatically; flag regrets yourself afterwards.</p>
+  <div class="note" style="margin-top:14px"><b>Credit-card statement?</b> We work out which sign means spending from the file: on a card, purchases are usually positive and payments negative. If the preview looks backwards, set <i>Which sign means spending</i> to <i>Positive amounts are spending</i> and click Re-read.</div>
+  <form method="post" action="/import/preview" enctype="multipart/form-data">
+    <label>CSV file <input type="file" name="file" accept=".csv,text/csv" required></label>
+    <button class="primary">Preview</button>
+  </form>
+</div>
+{% else %}
+<form method="post" action="/import/preview" class="card grid">
+  <input type="hidden" name="csv_text" value="{{ csv_text }}">
+  {% for f in fields %}
+  <label>{{ f|capitalize }} column
+    <select name="map_{{ f }}"><option value="">(none)</option>
+      {% for c in columns %}<option {{ 'selected' if mapping.get(f) == c }}>{{ c }}</option>{% endfor %}</select></label>
+  {% endfor %}
+  <label>Which sign means spending?
+    <select name="map_direction">
+      <option value="auto" {{ 'selected' if mapping.get('direction') == 'auto' }}>Detect automatically</option>
+      <option value="negative_is_spend" {{ 'selected' if mapping.get('direction') == 'negative_is_spend' }}>Negative amounts are spending (bank account)</option>
+      <option value="positive_is_spend" {{ 'selected' if mapping.get('direction') == 'positive_is_spend' }}>Positive amounts are spending (credit card)</option>
+    </select></label>
+  <div><button class="quiet">Re-read with these columns</button></div>
+</form>
+<div class="note" role="status">
+  {% if summary.save %}<b>{{ summary.save }} row{{ '' if summary.save == 1 else 's' }} will be saved</b>, {{ summary.total|inr }} in total.{% else %}<b>No spending rows found</b> with these columns.{% endif %}
+  {% if summary.duplicates %} {{ summary.duplicates }} looks like a duplicate of something you already have, so {{ 'it is' if summary.duplicates == 1 else 'they are' }} unticked.{% endif %}
+  {% if summary.errors %} {{ summary.errors }} could not be read and will be skipped.{% endif %}
+  <span class="muted">Amounts look wrong, or payments showing as spending? Change <i>Which sign means spending</i> above and click Re-read.</span>
+</div>
+<form method="post" action="/import/commit">
+  <div class="card" style="overflow-x:auto">
+  <table>
+    <tr><th>Save?</th><th>Date</th><th>Description</th><th>Amount</th><th>Category</th><th>Kind</th><th>Note</th></tr>
+    {% for r in rows %}
+    <tr>
+      {% if r.error %}
+      <td>—</td><td colspan="2">{{ r.description }}</td><td>—</td><td colspan="2"></td><td class="error">{{ r.error }}</td>
+      {% else %}
+      <td><input type="checkbox" name="include" aria-label="Save {{ r.description }}" value="{{ loop.index0 }}" {{ 'checked' if not r.is_duplicate }}></td>
+      <td>{{ r.date.strftime('%d %b %Y') }}<input type="hidden" name="row_date" value="{{ r.date.isoformat() }}"></td>
+      <td>{{ r.description }}<input type="hidden" name="row_desc" value="{{ r.description }}"></td>
+      <td>{{ r.amount_paise|inr }}<input type="hidden" name="row_amount" value="{{ r.amount_paise }}"></td>
+      <td><select name="row_category" aria-label="Category for {{ r.description }}">{% for c in categories %}<option {{ 'selected' if c == r.category }}>{{ c }}</option>{% endfor %}</select></td>
+      <td><select name="row_kind" aria-label="Kind for {{ r.description }}">{% for k in kinds %}<option {{ 'selected' if k == r.kind }}>{{ k }}</option>{% endfor %}</select></td>
+      <td class="muted">{% if r.is_duplicate %}Looks like a duplicate — unticked. {% endif %}{{ r.reason }}<input type="hidden" name="row_reason" value="{{ r.reason }}"></td>
+      {% endif %}
+    </tr>
+    {% else %}<tr><td colspan="7" class="muted">No spending rows found with these columns.</td></tr>{% endfor %}
+  </table></div>
+  <button class="primary">Save the ticked rows</button> <a href="/import">Start over</a>
+</form>
+{% endif %}
+{% endblock %}

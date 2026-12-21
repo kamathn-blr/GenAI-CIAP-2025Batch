@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}History · Expense Coach{% endblock %}
+{% block content %}
+<div class="page-head"><h1>History</h1><a href="/history/export.csv?month={{ month|urlencode }}&category={{ category|urlencode }}&kind={{ kind|urlencode }}&q={{ q|urlencode }}">Download these rows (CSV)</a></div>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="get" class="card grid filters">
+  <label>Period <select name="month"><option value="all" {{ 'selected' if month == 'all' }}>All time</option>
+    {% for v, l in periods %}<option value="{{ v }}" {{ 'selected' if v == month }}>{{ l }}</option>{% endfor %}</select></label>
+  <label>Category <select name="category"><option value="">All</option>
+    {% for c in categories %}<option {{ 'selected' if c == category }}>{{ c }}</option>{% endfor %}</select></label>
+  <label>Kind <select name="kind"><option value="">All</option>
+    {% for k in kinds %}<option {{ 'selected' if k == kind }}>{{ k }}</option>{% endfor %}</select></label>
+  <label>Search <input name="q" value="{{ q }}" placeholder="merchant or note"></label>
+  <div><button class="primary">Filter</button></div>
+</form>
+<details class="card"><summary><b>Add an expense manually</b></summary>
+<form method="post" action="/history/add" class="grid">
+  <label>Amount (₹) <input name="amount" required inputmode="decimal"></label>
+  <label>Date <input type="date" name="spent_on" value="{{ today }}" required></label>
+  <label>Category <select name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+  <label>Kind <select name="kind">{% for k in kinds %}<option>{{ k }}</option>{% endfor %}</select></label>
+  <label>Merchant <input name="merchant"></label>
+  <label>Note <input name="note"></label>
+  <div><button class="primary">Add</button></div>
+</form></details>
+<div class="card" style="overflow-x:auto">
+<table class="stack">
+  <tr><th>Date</th><th>Merchant / note</th><th>Amount</th><th>Category</th><th>Kind</th><th>Why</th><th></th></tr>
+  {% for e in rows %}
+  <tr>
+    <td data-label="Date">{{ e.spent_on.strftime('%d %b %Y') }}</td>
+    <td data-label="What">{{ e.merchant or '' }}{% if e.note and e.note != e.merchant %}<div class="muted">{{ e.note }}</div>{% endif %}</td>
+    <td data-label="Amount">{{ e.amount_paise|inr }}</td>
+    <td colspan="2" data-label="Label">
+      <form method="post" action="/history/{{ e.id }}/update" class="row-edit">
+        <select name="category" aria-label="Category for {{ e.merchant or 'this expense' }}">{% for c in categories %}<option {{ 'selected' if c == e.category }}>{{ c }}</option>{% endfor %}</select>
+        <select name="kind" aria-label="Kind for {{ e.merchant or 'this expense' }}">{% for k in kinds %}<option {{ 'selected' if k == e.kind }}>{{ k }}</option>{% endfor %}</select>
+        <button class="primary">Save</button>
+      </form>
+    </td>
+    <td class="muted why" data-label="Why">{{ e.kind_reason or '' }}</td>
+    <td><form method="post" action="/history/{{ e.id }}/delete" onsubmit="return confirm('Delete this expense?')"><button class="link">Delete</button></form></td>
+  </tr>
+  {% else %}<tr><td colspan="7" class="muted">No expenses for this filter yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

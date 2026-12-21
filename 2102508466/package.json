@@ -1,0 +1,16 @@
+{
+  "name": "nutrimate-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Personalised nutrition and meal planning assistant",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "vercel:dev": "npx vercel dev",
+    "test": "node --test",
+    "check": "for file in $(find api lib test scripts -name '*.js'); do node --check \"$file\" || exit 1; done",
+    "verify:supabase": "node scripts/verify-supabase.js",
+    "verify:gemini": "node scripts/verify-gemini.js"
+  }
+}

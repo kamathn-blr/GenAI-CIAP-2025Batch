@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+@import "tailwindcss";
+
+/* ==========================================================================
+   J-FORGE V2 FORGE DARK & CLEAN LIGHT DESIGN SYSTEM
+   Deep Navy Obsidian (#080C14 / #0E1422) + Forge Orange (#F97316) + Python Cyan (#38BDF8)
+   ========================================================================== */
+:root,
+[data-theme="dark"] {
+  --bg-app: #080C14;
+  --bg-surface: #0E1422;
+  --bg-subtle: #141C2E;
+  --bg-editor: #0A0F1A;
+  --bg-gutter: #0C111E;
+  --text-main: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --border-color: #1E293B;
+  --border-width: 1px;
+  --radius-card: 10px;
+  --radius-btn: 7px;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.45);
+  --shadow-btn: 0 2px 10px rgba(249, 115, 22, 0.25);
+  --primary-bg: #F97316;
+  --primary-text: #FFFFFF;
+  --primary-hover: #EA580C;
+  --primary-glow: rgba(249, 115, 22, 0.22);
+  --accent-cyan: #38BDF8;
+  --accent-emerald: #10B981;
+  --accent-badge-bg: #172033;
+  --accent-badge-text: #FDBA74;
+  --code-py: #E2E8F0;
+  --code-java: #D1FAE5;
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg-app: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-editor: #FFFFFF;
+  --bg-gutter: #F8FAFC;
+  --text-main: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --border-color: #E2E8F0;
+  --border-width: 1px;
+  --radius-card: 10px;
+  --radius-btn: 7px;
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-btn: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --primary-bg: #EA580C;
+  --primary-text: #FFFFFF;
+  --primary-hover: #C2410C;
+  --primary-glow: rgba(234, 88, 12, 0.14);
+  --accent-cyan: #0284C7;
+  --accent-emerald: #059669;
+  --accent-badge-bg: #FFF7ED;
+  --accent-badge-text: #C2410C;
+  --code-py: #0F172A;
+  --code-java: #065F46;
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Optional User-Selected Accent Color Swatches in Settings */
+[data-accent="violet"] {
+  --primary-bg: #7C3AED;
+  --primary-hover: #6366F1;
+  --primary-glow: rgba(124, 58, 237, 0.22);
+}
+[data-accent="emerald"] {
+  --primary-bg: #10B981;
+  --primary-hover: #059669;
+  --primary-glow: rgba(16, 185, 129, 0.22);
+}
+[data-accent="sky"] {
+  --primary-bg: #0EA5E9;
+  --primary-hover: #0284C7;
+  --primary-glow: rgba(14, 165, 233, 0.22);
+}
+[data-accent="rose"] {
+  --primary-bg: #E11D48;
+  --primary-hover: #BE123C;
+  --primary-glow: rgba(225, 29, 72, 0.22);
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  overflow-x: hidden;
+}
+
+.reduced-motion * {
+  transition: none !important;
+  animation: none !important;
+}
+
+h1, h2, h3, .heading-font {
+  font-family: var(--font-heading);
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.cosmic-backdrop {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(56, 189, 248, 0.10), transparent 65%),
+    radial-gradient(circle at 80% 15%, var(--primary-glow), transparent 45%);
+}
+
+/* Studio Surfaces & Borders */
+.t-surface {
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.t-subtle {
+  background-color: var(--bg-subtle);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-btn);
+}
+
+.t-border-b {
+  border-bottom: var(--border-width) solid var(--border-color);
+}
+.t-border-t {
+  border-top: var(--border-width) solid var(--border-color);
+}
+.t-border-r {
+  border-right: var(--border-width) solid var(--border-color);
+}
+.t-border-l {
+  border-left: var(--border-width) solid var(--border-color);
+}
+.t-border {
+  border: var(--border-width) solid var(--border-color);
+}
+
+/* Primary Forge Orange & Secondary Actions */
+.t-btn-primary {
+  background-image: linear-gradient(135deg, var(--primary-bg), var(--primary-hover));
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-btn);
+  box-shadow: 0 2px 14px var(--primary-glow);
+  font-weight: 600;
+  transition: filter 0.12s ease, transform 0.1s ease;
+}
+.t-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.t-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-btn);
+  font-weight: 500;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.t-btn-secondary:hover {
+  background-color: var(--bg-subtle);
+}
+
+/* Sidebar Navigation Item matching Image 2 Active Orange Bar */
+.nav-item {
+  color: var(--text-secondary);
+  border-radius: var(--radius-btn);
+  border: 1px solid transparent;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.nav-item:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+}
+.nav-item.active {
+  background-image: linear-gradient(135deg, var(--primary-bg), var(--primary-hover));
+  color: var(--primary-text);
+  box-shadow: 0 2px 12px var(--primary-glow);
+  font-weight: 600;
+}
+
+/* Code Editors */
+.editor-area {
+  background-color: var(--bg-editor);
+  color: var(--code-py);
+  tab-size: 4;
+  white-space: pre;
+  line-height: 1.65;
+}
+.editor-area-java {
+  background-color: var(--bg-editor);
+  color: var(--code-java);
+  tab-size: 4;
+  white-space: pre;
+  line-height: 1.65;
+}
+.editor-gutter {
+  background-color: var(--bg-gutter);
+  color: var(--text-muted);
+  user-select: none;
+  text-align: right;
+  line-height: 1.65;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}

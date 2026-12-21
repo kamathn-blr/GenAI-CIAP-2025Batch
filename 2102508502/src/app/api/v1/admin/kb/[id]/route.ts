@@ -1,0 +1,7 @@
+import { z } from "zod";
+import { prisma } from "@/lib/prisma";
+import { requireApi } from "@/lib/api-auth";
+import { error, json } from "@/lib/http";
+const schema = z.object({ title: z.string().trim().min(4).max(200).optional(), content: z.string().trim().min(10).max(12000).optional(), category: z.string().trim().min(2).max(80).optional(), published: z.boolean().optional() }).refine((x) => Object.keys(x).length > 0);
+export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) { const auth = await requireApi(request, "kb:read", true); if (auth.response) return auth.response; let body; try { body = schema.parse(await request.json()); } catch (cause) { return error("VALIDATION_ERROR", "Invalid knowledge base update.", 400, cause instanceof z.ZodError ? cause.issues : undefined); } const { id } = await params; try { return json(await prisma.knowledgeBaseEntry.update({ where: { id }, data: body })); } catch { return error("NOT_FOUND", "Knowledge entry not found.", 404); } }
+export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) { const auth = await requireApi(request, "kb:read", true); if (auth.response) return auth.response; const { id } = await params; try { await prisma.knowledgeBaseEntry.delete({ where: { id } }); return json({ id, deleted: true }); } catch { return error("NOT_FOUND", "Knowledge entry not found.", 404); } }

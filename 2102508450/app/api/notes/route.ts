@@ -1,0 +1,5 @@
+import {NextRequest,NextResponse} from "next/server";import {all,save,demoMode} from "@/lib/store";import {z} from "zod";
+import {dispatchWebhook} from "@/lib/webhooks";
+const schema=z.object({id:z.string().optional(),title:z.string().min(1).max(180),content:z.string().max(5000).default(""),category:z.enum(["Academic","Personal","Finance","Work","Events","Other"]).default("Other"),priority:z.enum(["Low","Normal","High","Urgent"]).default("Normal"),pinned:z.boolean().default(false)});
+export async function GET(){try{return NextResponse.json({items:await all("notes"),demoMode})}catch{return NextResponse.json({error:"Could not read notes."},{status:503})}}
+export async function POST(req:NextRequest){const parsed=schema.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:parsed.error.flatten()},{status:400});try{const item={...parsed.data,id:parsed.data.id||crypto.randomUUID(),createdAt:new Date().toISOString()};await save("notes",item);await dispatchWebhook("note.created",item);return NextResponse.json({item,demoMode},{status:201})}catch{return NextResponse.json({error:"Could not save note."},{status:503})}}

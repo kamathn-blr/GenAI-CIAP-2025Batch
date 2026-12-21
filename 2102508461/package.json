@@ -1,0 +1,13 @@
+{
+  "name": "logic-to-flowchart-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns programming logic into flowcharts using the Gemini API",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env scripts/dev-server.js",
+    "key": "node scripts/generate-key.js",
+    "test": "node scripts/test.js"
+  },
+  "engines": { "node": ">=22" }
+}

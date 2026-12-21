@@ -1,0 +1,137 @@
+name: CI & Build Verification
+
+on:
+  push:
+    branches: [ main, 'codex/**', 'feat/**', 'fix/**' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APP_API_KEY: ci-ephemeral-test-gateway-key-32-chars
+  WEBHOOK_SECRET: ci-ephemeral-test-webhook-secret-32-chars
+
+jobs:
+  lint:
+    name: 1. Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  core-conversion:
+    name: 2. Core conversion
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/ast-aligner.test.mjs tests/ast-engine.test.mjs tests/ast-cache.test.mjs tests/benchmark-100.test.mjs tests/regression-30.test.mjs tests/stdout-eval.test.mjs
+
+  api-contract:
+    name: 3. API contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/api-route.test.mjs tests/api-v2-security.test.mjs tests/sprint-48h.test.mjs tests/v2.2-openapi-ci.test.mjs
+
+  security-auth:
+    name: 4. Security and auth
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/auth.test.mjs tests/auth-session.test.mjs tests/security-gateway.test.mjs tests/webhook.test.mjs tests/webhook-verify.test.mjs
+
+  execution-repair:
+    name: 5. Execution and repair
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/compiler-repair.test.mjs tests/java-sandbox.test.mjs tests/mvp-v2.test.mjs tests/self-healing.test.mjs tests/step3-platform.test.mjs tests/verify-engine.test.mjs
+
+  migration:
+    name: 6. Migration platform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/enterprise-framework.test.mjs tests/features-roadmap.test.mjs tests/v2.1-hardening.test.mjs
+
+  observability:
+    name: 7. Intelligence and metrics
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/explain-diagnostics.test.mjs tests/metrics.test.mjs
+
+  production-build:
+    name: 8. Production build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('app/**', 'components/**', 'lib/**', 'next.config.mjs') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
+      - run: npm ci
+      - run: npm run build
+        env:
+          GEMINI_API_KEY: placeholder-ci-key
+
+  browser-smoke:
+    name: 9. Browser smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+        env:
+          GEMINI_API_KEY: placeholder-ci-key
+      - run: npm run test:e2e

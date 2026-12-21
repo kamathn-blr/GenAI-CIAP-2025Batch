@@ -1,0 +1,32 @@
+import { Router } from 'express';
+import { z } from 'zod';
+import { Course, Enrollment, Survey } from '../models/index.js';
+import { requireRole } from '../middleware/auth.js';
+import { asyncRoute } from '../lib/http.js';
+import { audit } from '../services/account.js';
+import { aggregateAnalytics, facultyAnalytics } from '../services/analytics.js';
+import { toCsv } from '../services/csv.js';
+const router=Router();
+router.get('/courses',requireRole('faculty'),asyncRoute(async(req,res)=>res.json(await Course.find({faculty:req.user._id}).select('code name semester department faculty').populate('department','name').populate('faculty','name').sort({semester:-1,code:1}).lean())));
+router.post('/surveys',requireRole('faculty'),asyncRoute(async(req,res)=>{
+  const schema=z.object({title:z.string().trim().min(3).max(160),course:z.string().min(1),opensAt:z.coerce.date(),closesAt:z.coerce.date(),estimatedMinutes:z.coerce.number().int().min(1).max(120).default(4),questions:z.array(z.object({text:z.string().trim().min(3).max(500),type:z.enum(['rating','multiple_choice','yes_no','open_text']),options:z.array(z.string().trim().min(1).max(100)).max(20).optional()})).min(1).max(50)});
+  const value=schema.parse(req.body);
+  if(value.opensAt>=value.closesAt||value.closesAt<=new Date())return res.status(400).json({error:'Choose a valid feedback window that closes in the future.'});
+  if(value.questions.some(q=>q.type==='multiple_choice'&&(q.options||[]).length<2))return res.status(400).json({error:'Multiple choice questions need at least two options.'});
+  const course=await Course.findOne({_id:value.course,faculty:req.user._id});
+  if(!course)return res.status(404).json({error:'Choose a course assigned to your faculty account.'});
+  const survey=await Survey.create({...value,status:value.opensAt<=new Date()?'open':'draft'});
+  await audit(req,'create','Survey',survey.id,{course:course.code,semester:course.semester,assignedStudents:true});
+  res.status(201).json({survey,assignedStudents:await Enrollment.countDocuments({course:course._id})});
+}));
+router.patch('/surveys/:id',requireRole('faculty'),asyncRoute(async(req,res)=>{
+  const update=z.object({status:z.enum(['open','closed']).optional()}).strict().parse(req.body);
+  const survey=await Survey.findById(req.params.id);
+  if(!survey||!await Course.exists({_id:survey.course,faculty:req.user._id}))return res.status(404).json({error:'Feedback assignment not found in your courses.'});
+  if(update.status==='open'&&(survey.opensAt>new Date()||survey.closesAt<=new Date()))return res.status(400).json({error:'This feedback is outside its scheduled window.'});
+  Object.assign(survey,update);await survey.save();await audit(req,'update','Survey',survey.id,update);res.json(survey);
+}));
+router.get('/analytics',requireRole('faculty','admin','hod'),asyncRoute(async(req,res)=>res.json(await facultyAnalytics(req.user))));
+router.get('/export.csv',requireRole('faculty','admin','hod'),asyncRoute(async(req,res)=>{const analytics=await aggregateAnalytics(req.user);const csv=toCsv(analytics.map(x=>({course:x.course,survey:x.survey,responseCount:x.responseCount,averageRating:x.averageRating??'',responseRate:`${x.responseRate}%`})));await audit(req,'export_csv','AppraisalReport');res.type('text/csv').attachment('campusvoice-appraisal.csv').send(csv);}));
+router.post('/print-audit',requireRole('faculty','admin','hod'),asyncRoute(async(req,res)=>{await audit(req,'print_appraisal_report','AppraisalReport');res.status(204).end()}));
+export default router;

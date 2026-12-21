@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# secrets - never commit real keys
+.env
+.env.*
+!.env.example
+
+# local dev data store (API keys, docs, webhooks)
+.data/
+
+# misc
+.vercel/
+coverage/
+*.log
+.DS_Store
+*.tsbuildinfo
+
+# not part of the project
+app.py
+Discrete_Maths_Solutions.pdf

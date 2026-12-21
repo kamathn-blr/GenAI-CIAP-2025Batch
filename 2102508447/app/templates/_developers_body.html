@@ -1,0 +1,49 @@
+<div class="dev-docs">
+<div class="page-head"><h1>Connect to Expense Coach</h1></div>
+<p class="muted lead">Three ways to get your data out or keep another system up to date. All are free, and each needs a key or secret that only you can create in <a href="/settings">Settings</a>.</p>
+
+<div class="card"><h2>1. Download your data</h2>
+  <p class="muted">In <a href="/settings">Settings</a>, <b>Download everything (JSON)</b> gives you every record this app holds about you: profile, budgets, expenses, the audit trail of changes, chat history and recovery plans. Passwords are never included. <b>Download expenses (CSV)</b> is the spreadsheet version.</p>
+</div>
+
+<div class="card"><h2>2. Read your data with an API key</h2>
+  <p class="muted">Create a key under <b>API keys</b> in <a href="/settings#developers">Settings</a>. It looks like <code>ec_…</code>, is shown once, and can only read. Send it in a header, never in the web address. Each key may make 60 requests a minute.</p>
+  <h3>Everything, in one call</h3>
+<pre class="code">curl -X POST {{ base }}/api/v1/export \
+  -H "Authorization: Bearer ec_YOUR_KEY"</pre>
+  <p class="muted"><code>GET</code> works the same. <code>X-API-Key: ec_YOUR_KEY</code> is accepted instead of the <code>Authorization</code> header. The reply is JSON with <code>user</code>, <code>profile</code>, <code>budgets</code>, <code>expenses</code>, <code>audit_logs</code>, <code>overrides</code>, <code>messages</code> and <code>recovery_plans</code>. Amounts are whole paise (100 paise = ₹1).</p>
+  <h3>Smaller reads</h3>
+<pre class="code">GET {{ base }}/api/v1/me
+GET {{ base }}/api/v1/expenses?month=2026-11&amp;category=Dining&amp;limit=50
+GET {{ base }}/api/v1/summary?month=2026-11</pre>
+  <p class="muted"><code>expenses</code> accepts <code>month</code>, <code>category</code>, <code>kind</code> (need, want or regret), <code>search</code> and <code>limit</code> (1 to 1000). A missing or wrong key gets <code>401</code>; going over the rate limit gets <code>429</code> with a <code>Retry-After</code> header. A key only ever sees its owner's data.</p>
+</div>
+
+<div class="card"><h2>3. Get updates pushed to your site (webhooks)</h2>
+  <p class="muted">Add a web address under <b>Webhooks</b> in <a href="/settings#webhooks">Settings</a>. It must be a public <code>https://</code> address. Whenever something changes we send a <code>POST</code> with a JSON body:</p>
+<pre class="code">{
+  "id": "evt_9f2c1a7b3d4e5f60a1b2",
+  "type": "expense.created",
+  "created": "2026-11-09T10:15:00Z",
+  "data": { "expense": { "id": 42, "amount_paise": 45000, "category": "Dining",
+            "kind": "want", "merchant": "Blue Tokai", "spent_on": "2026-11-09" } }
+}</pre>
+  <p class="muted">Events: {% for e in events %}<code>{{ e }}</code>{% if not loop.last %}, {% endif %}{% endfor %}. Sample data never sends events.</p>
+  <h3>Check the signature</h3>
+  <p class="muted">Every request carries <code>X-ExpenseCoach-Signature: t=&lt;unix time&gt;,v1=&lt;hex&gt;</code>, where <code>v1</code> is HMAC-SHA256 of <code>"&lt;t&gt;." + raw body</code> using your webhook's signing secret (<code>whsec_…</code>, shown in Settings). Reject anything that doesn't match or is more than five minutes old.</p>
+<pre class="code">import hmac, hashlib, time
+
+def is_genuine(secret, raw_body: bytes, header: str) -> bool:
+    parts = dict(p.split("=", 1) for p in header.split(","))
+    if abs(time.time() - int(parts["t"])) &gt; 300:
+        return False
+    expected = hmac.new(secret.encode(), parts["t"].encode() + b"." + raw_body,
+                        hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, parts["v1"])</pre>
+  <p class="muted">Reply with any <code>2xx</code> status. Other answers count as failures; you can resend any failed delivery from Settings, and a webhook that fails ten times in a row is switched off until you send a test. Other headers: <code>X-ExpenseCoach-Event</code> and <code>X-ExpenseCoach-Delivery</code> (unique per event, handy for ignoring repeats). Addresses that point at private networks are refused, and redirects are not followed.</p>
+</div>
+
+<div class="card"><h2>WhatsApp</h2>
+  <p class="muted">When the WhatsApp bot is switched on, <b>Connect WhatsApp</b> in <a href="/settings#whatsapp">Settings</a> shows a one-time code. Send <code>link CODE</code> to the bot and you can log spending and ask the coach questions in WhatsApp. It answers each message once and never messages you first. Send <code>unlink</code> to disconnect.</p>
+</div>
+</div>

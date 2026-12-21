@@ -1,0 +1,186 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum TicketCategory {
+  ACADEMIC
+  FEES
+  HOSTEL
+  IT
+  EXAMINATION
+  GENERAL
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model User {
+  id             String   @id @default(cuid())
+  name           String
+  email          String   @unique
+  passwordHash   String
+  role           Role     @default(STUDENT)
+  createdAt      DateTime @default(now())
+  tickets        Ticket[] @relation("TicketOwner")
+  assignedTickets Ticket[] @relation("TicketAssignee")
+  apiKeys        ApiKey[]
+}
+
+model KnowledgeBaseEntry {
+  id        String   @id @default(cuid())
+  title     String
+  content   String   @db.Text
+  category  String
+  tags      String[] @default([])
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category, published])
+}
+
+model Department {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  description String    @db.Text
+  programs    Program[]
+}
+
+model Program {
+  id           String     @id @default(cuid())
+  name         String
+  level        String
+  duration     String
+  annualFee    Int
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+
+  @@unique([name, departmentId])
+}
+
+model CalendarEvent {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @default("")
+  startsAt    DateTime
+  endsAt      DateTime?
+  academicYear String
+}
+
+model Contact {
+  id         String  @id @default(cuid())
+  office     String  @unique
+  email      String
+  phone      String?
+  location   String?
+  hours      String?
+}
+
+model Ticket {
+  id              String         @id @default(cuid())
+  subject         String
+  description     String         @db.Text
+  category        TicketCategory @default(GENERAL)
+  priority        TicketPriority @default(MEDIUM)
+  status          TicketStatus   @default(OPEN)
+  sentiment       String?
+  summary         String?
+  suggestedReply  String?        @db.Text
+  aiTriageStatus  String         @default("PENDING")
+  response        String?        @db.Text
+  userId          String
+  assigneeId      String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  user            User           @relation("TicketOwner", fields: [userId], references: [id])
+  assignee        User?          @relation("TicketAssignee", fields: [assigneeId], references: [id])
+
+  @@index([status, category, priority])
+  @@index([userId, createdAt])
+}
+
+model ApiKey {
+  id        String    @id @default(cuid())
+  name      String
+  prefix    String    @unique
+  hash      String
+  scopes    String[]
+  createdBy String
+  createdAt DateTime  @default(now())
+  lastUsedAt DateTime?
+  expiresAt DateTime?
+  revokedAt DateTime?
+  user      User      @relation(fields: [createdBy], references: [id])
+}
+
+model WebhookSubscription {
+  id        String   @id @default(cuid())
+  url       String
+  events    String[]
+  secret    String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  deliveries WebhookDelivery[]
+}
+
+model WebhookDelivery {
+  id             String   @id @default(cuid())
+  subscriptionId String
+  eventId        String
+  eventType      String
+  payload        Json
+  status         String   @default("PENDING")
+  attempts       Int      @default(0)
+  nextAttemptAt  DateTime?
+  responseCode   Int?
+  responseSnippet String?
+  durationMs     Int?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  subscription   WebhookSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  attemptLog     WebhookAttempt[]
+
+  @@index([status, nextAttemptAt])
+}
+
+model WebhookAttempt {
+  id               String   @id @default(cuid())
+  deliveryId       String
+  attempt          Int
+  responseCode     Int?
+  responseSnippet  String?
+  durationMs       Int
+  createdAt        DateTime @default(now())
+  delivery         WebhookDelivery @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+
+  @@unique([deliveryId, attempt])
+  @@index([deliveryId, createdAt])
+}
+
+model IncomingWebhookEvent {
+  id        String   @id
+  eventType String
+  receivedAt DateTime @default(now())
+}

@@ -1,0 +1,14 @@
+{% if checkin %}
+<div class="note plan">
+  <div>{{ checkin.message }}</div>
+  {% if checkin.status == 'offered' %}
+  <form method="post" action="/plans/{{ checkin.plan_id }}/respond" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+    <input type="hidden" name="next" value="{{ active_path }}">
+    <button class="primary" name="status" value="accepted">Accept</button>
+    <input name="daily_cap" placeholder="or set your own ₹/day" style="max-width:190px;margin:0" inputmode="decimal" aria-label="Your own daily limit in rupees">
+    <button class="quiet" name="status" value="adjusted">Use my limit</button>
+    <button class="link" name="status" value="dismissed">Dismiss</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}

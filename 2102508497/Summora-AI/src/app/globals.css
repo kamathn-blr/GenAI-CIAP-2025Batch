@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Premium Light Theme: Off-white and subtle lavender background */
+    --background: 250 40% 99%;
+    --foreground: 224 71% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+    --primary: 267 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 250 30% 96%;
+    --secondary-foreground: 267 83% 38%;
+    --muted: 245 25% 95%;
+    --muted-foreground: 224 15% 45%;
+    --accent: 250 30% 96%;
+    --accent-foreground: 224 71% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 245 20% 90%;
+    --input: 245 20% 90%;
+    --ring: 267 83% 58%;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    /* Premium Dark Theme: Deep midnight navy / charcoal */
+    --background: 228 28% 6%;
+    --foreground: 210 40% 98%;
+    --card: 228 24% 9.5%;
+    --card-foreground: 210 40% 98%;
+    --popover: 228 24% 9.5%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 267 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 20% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 228 20% 14%;
+    --muted-foreground: 217 15% 65%;
+    --accent: 228 20% 14%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 228 18% 16%;
+    --input: 228 18% 16%;
+    --ring: 267 85% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-purple-500 selection:text-white transition-colors duration-200;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.45);
+}
+
+/* Modern gradient & glowing utilities */
+.text-gradient-purple {
+  @apply bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 bg-clip-text text-transparent dark:from-purple-400 dark:via-violet-300 dark:to-indigo-300;
+}
+
+.text-gradient-hero {
+  @apply bg-gradient-to-r from-purple-700 via-indigo-600 to-violet-700 bg-clip-text text-transparent dark:from-purple-300 dark:via-indigo-200 dark:to-purple-200;
+}
+
+.glow-purple {
+  box-shadow: 0 0 40px -10px rgba(147, 51, 234, 0.28);
+}
+
+.glow-indigo {
+  box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.25);
+}
+
+.mesh-gradient-bg {
+  background-image: 
+    radial-gradient(at 20% 25%, rgba(147, 51, 234, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(168, 85, 247, 0.06) 0px, transparent 50%);
+}
+
+.dark .mesh-gradient-bg {
+  background-image: 
+    radial-gradient(at 20% 25%, rgba(147, 51, 234, 0.15) 0px, transparent 55%),
+    radial-gradient(at 80% 20%, rgba(99, 102, 241, 0.14) 0px, transparent 55%),
+    radial-gradient(at 50% 80%, rgba(168, 85, 247, 0.1) 0px, transparent 60%);
+}

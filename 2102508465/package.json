@@ -1,0 +1,40 @@
+{
+  "name": "codemind-ai",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "server:dev": "node --watch server/server.js",
+    "server:start": "node server/server.js",
+    "dev:full": "concurrently --kill-others --names frontend,backend --prefix-colors cyan,green \"vite\" \"node --watch server/server.js\"",
+    "test": "node --test server/tests/api.test.js",
+    "check:gemini": "node server/scripts/check-gemini.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "nodemon": "^3.1.14",
+    "vite": "^8.4.0"
+  }
+}

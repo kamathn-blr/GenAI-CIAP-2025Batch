@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {all,save} from "@/lib/store";
+export async function POST(_req:Request,{params}:{params:{id:string}}){const item=(await all<Record<string,unknown>&{id:string}>("reminders")).find(x=>x.id===params.id);if(!item)return NextResponse.json({error:"Reminder not found."},{status:404});const updated={...item,status:"Completed"};await save("reminders",updated);return NextResponse.json({item:updated})}

@@ -1,0 +1,46 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# JavaScript dependencies and builds
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+*.tsbuildinfo
+
+# Test output and logs
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Python tooling if introduced
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local tooling / operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+supabase/.temp/
+supabase/.branches/
+
+# Local exports and backups
+backups/
+*.dump
+
+.npm-cache/
+.vercel
+.env*

@@ -1,0 +1,7 @@
+type Row={id:string;[key:string]:unknown};
+const memory=new Map<string,Row[]>();
+export const demoMode=!(process.env.UPSTASH_REDIS_REST_URL&&process.env.UPSTASH_REDIS_REST_TOKEN);
+async function redis(command:(string|number)[]){const url=process.env.UPSTASH_REDIS_REST_URL,token=process.env.UPSTASH_REDIS_REST_TOKEN;if(!url||!token)return null;const res=await fetch(url,{method:"POST",headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},body:JSON.stringify(command),cache:"no-store"});if(!res.ok)throw new Error(`Redis request failed: ${res.status}`);const data=await res.json();return data.result as string|string[]|null;}
+export async function all<T extends Row>(kind:string):Promise<T[]>{const ids=await redis(["SMEMBERS",kind]);if(ids!==null){const rows=await Promise.all((ids as string[]).map(id=>redis(["GET",`${kind}:${id}`])));return rows.filter(Boolean).map(x=>JSON.parse(x as string)) as T[]}return (memory.get(kind)||[]) as T[];}
+export async function save<T extends Row>(kind:string,item:T){const result=await redis(["SET",`${kind}:${item.id}`,JSON.stringify(item)]);if(result===null){const existing=memory.get(kind)||[];memory.set(kind,[item,...existing.filter(x=>x.id!==item.id)])}else await redis(["SADD",kind,item.id]);return item;}
+export async function remove(kind:string,id:string){const result=await redis(["DEL",`${kind}:${id}`]);if(result===null)memory.set(kind,(memory.get(kind)||[]).filter(x=>x.id!==id));else await redis(["SREM",kind,id]);}

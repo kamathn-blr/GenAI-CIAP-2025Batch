@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Documentation – NutriMate AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #817091;
+      --bg: #f7f3ee;
+      --card-bg: #fffdfa;
+      --text: #34283b;
+      --text-muted: #817782;
+      --border: #e8e0e7;
+      --code-bg: #34283b;
+      --code-text: #f7f3ee;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); padding: 24px 16px; margin: 0; line-height: 1.6; }
+    .container { max-width: 900px; margin: auto; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+    a { color: var(--primary); text-decoration: none; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    pre { background: var(--code-bg); color: var(--code-text); padding: 16px; border-radius: 8px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin: 12px 0; }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: rgba(125,125,125,0.15); padding: 2px 5px; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .badge-get { background: #eee9f2; color: #655575; }
+    .badge-post { background: #f8efeb; color: #9a675b; }
+    .badge-del { background: #f7e8e9; color: #985a68; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+      <a href="/" style="font-weight: 600;">&larr; Back to NutriMate AI</a>
+      <h1 style="margin-top: 8px;">NutriMate AI REST API Documentation</h1>
+      <p style="color: var(--text-muted); font-size: 14px;">Enterprise-grade nutrition computation, clinical guardrails, and Gemini GenAI meal planning.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. Authentication</h2>
+    <p>Browser requests use the HttpOnly Supabase Auth <code>session</code> cookie. External integrations send <code>X-API-Key: &lt;your-api-key&gt;</code>; configure SHA-256 hashes in <code>API_KEY_HASHES</code>. Signup and login use Supabase Auth with email verification. Send JSON requests with <code>Content-Type: application/json</code>.</p>
+    <div style="overflow-x:auto;"><table>
+      <tr><th>HTTP Status</th><th>Description</th></tr>
+      <tr><td><code>200 / 201</code></td><td>Request authenticated and successfully processed</td></tr>
+      <tr><td><code>400 Bad Request</code></td><td>Invalid JSON or request fields</td></tr>
+      <tr><td><code>401 Unauthorized</code></td><td>Missing session or API key</td></tr>
+      <tr><td><code>403 Forbidden</code></td><td>Invalid API key or forbidden operation</td></tr>
+      <tr><td><code>405 Method Not Allowed</code></td><td>Unsupported method; response includes allowed methods</td></tr>
+      <tr><td><code>429 Too Many Requests</code></td><td>Rate limit exceeded (10 meal plans per hour per user/key)</td></tr>
+      <tr><td><code>500 / 502 / 503</code></td><td>Internal error, Gemini failure, or missing service configuration</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>2. API Endpoints</h2>
+    <div style="overflow-x:auto;"><table>
+      <tr><th>Method</th><th>Path</th><th>Description</th></tr>
+      <tr><td><span class="badge badge-get">GET</span></td><td><code>/api/health</code></td><td>Service status, timestamp, and version (public)</td></tr>
+      <tr><td><span class="badge badge-post">POST</span></td><td><code>/api/nutrition-targets</code></td><td>Mifflin-St Jeor metabolic math, BMI, and macro targets</td></tr>
+      <tr><td><span class="badge badge-post">POST</span></td><td><code>/api/meal-plan</code></td><td>Generate allergy-aware multi-day plan via Gemini REST</td></tr>
+      <tr><td><span class="badge badge-post">POST</span></td><td><code>/api/swap-meal</code></td><td>Replace a single dish with target-matched alternative</td></tr>
+      <tr><td><span class="badge badge-post">POST</span></td><td><code>/api/auth/signup</code>, <code>/api/auth/callback</code></td><td>Create account, confirm email link, and establish session</td></tr>
+      <tr><td><span class="badge badge-post">POST</span></td><td><code>/api/auth/login</code>, <code>/api/auth/forgot-password</code>, <code>/api/auth/password</code>, <code>/api/auth/logout</code></td><td>Sign in, recover password from verified link, and end session</td></tr>
+      <tr><td><span class="badge badge-get">GET</span></td><td><code>/api/auth/me</code>, <code>/api/user/profile</code>, <code>/api/user/saved-plans</code></td><td>Read verified user and personal records</td></tr>
+      <tr><td><span class="badge badge-post">POST</span></td><td><code>/api/user/profile</code>, <code>/api/user/saved-plans</code>, <code>/api/progress/entries</code>, <code>/api/meal-logs</code>, <code>/api/shopping-lists</code></td><td>Save profile and user-owned records to Supabase</td></tr>
+      <tr><td><span class="badge badge-get">GET</span></td><td><code>/api/progress/entries</code>, <code>/api/meal-logs</code>, <code>/api/shopping-lists</code>, <code>/api/chat</code></td><td>Read user records and chat history</td></tr>
+      <tr><td><span class="badge badge-post">POST</span></td><td><code>/api/chat</code></td><td>Send a nutrition question to NutriBot</td></tr>
+      <tr><td><span class="badge badge-post">POST</span></td><td><code>/api/webhooks</code></td><td>Register HTTPS webhook delivery endpoint</td></tr>
+      <tr><td><span class="badge badge-get">GET</span></td><td><code>/api/webhooks</code></td><td>List registered webhooks</td></tr>
+      <tr><td><span class="badge badge-del">DELETE</span></td><td><code>/api/webhooks?id=&lt;id&gt;</code></td><td>Remove registered webhook subscription</td></tr>
+      <tr><td><span class="badge badge-post">POST</span></td><td><code>/api/webhooks/receive</code></td><td>Demo receiver validating HMAC-SHA256 signature</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Request Example: POST /api/meal-plan</h2>
+    <pre><code>curl -X POST https://nutrition-assistant-sandy.vercel.app/api/meal-plan \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -d '{
+    "profile": {
+      "age": 28,
+      "sex": "female",
+      "heightCm": 165,
+      "weightKg": 60,
+      "activity": "moderate",
+      "goal": "maintain",
+      "medical_conditions": ["thyroid"]
+    },
+    "diet": "vegetarian",
+    "cuisine": "South Indian",
+    "allergies": ["peanuts", "dairy"],
+    "disliked": ["mushrooms"],
+    "days": 3,
+    "callback_url": "https://your-domain.com/webhook"
+  }'</code></pre>
+    <p>Successful response: <code>201 Created</code></p>
+    <pre><code>{
+  "targets": {"calories": 2000, "protein_g": 100},
+  "model": "configured Gemini model",
+  "plan": {"days": [{"day": 1, "meals": []}]},
+  "warnings": [],
+  "webhook_deliveries": []
+}</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>4. Webhooks & HMAC Signature Verification</h2>
+    <p>When a plan is generated, the <code>meal_plan.created</code> event is dispatched to registered webhook URLs and an optional <code>callback_url</code>. Responses use JSON, for example a successful meal-plan response includes <code>targets</code>, <code>model</code>, <code>plan</code>, <code>warnings</code>, and <code>webhook_deliveries</code>. Errors use <code>{ "error": "code", "message": "details" }</code>.</p>
+    <p>Each delivery includes the <code>X-Webhook-Signature</code> header generated using HMAC-SHA256 with your <code>WEBHOOK_SECRET</code>:</p>
+    <pre><code>const crypto = require('crypto');
+
+function verifyWebhook(rawBody, signatureHeader, secret) {
+  const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+  const gotBuf = Buffer.from(signatureHeader || '');
+  const expBuf = Buffer.from(expected);
+  return gotBuf.length === expBuf.length && crypto.timingSafeEqual(gotBuf, expBuf);
+}</code></pre>
+  </div>
+</div>
+</body>
+</html>

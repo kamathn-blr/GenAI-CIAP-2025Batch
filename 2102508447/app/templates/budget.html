@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Budget · Expense Coach{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Budget &amp; profile</h1></div>
+<p class="muted">Tell the coach about you. It judges every purchase against this. Amounts are in rupees. Editing <b>{{ month|period_label(profile.month_start_day if profile else 1) }}</b>.</p>
+{% if saved %}<p class="ok-note" role="status">Saved.</p>{% endif %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% set f = form or {} %}
+<form method="post" class="card">
+  <label>Your name <input name="display_name" value="{{ f.get('display_name', profile.display_name if profile and profile.display_name else '') }}"></label>
+  <fieldset class="choices"><legend>What do you do?</legend>
+    {% for key, label in occupations %}<label class="choice"><input type="radio" name="occupation" value="{{ key }}" {{ 'checked' if f.get('occupation', profile.occupation if profile else '') == key }}><span>{{ label }}</span></label>{% endfor %}
+  </fieldset>
+  <fieldset class="choices"><legend>What are you aiming for?</legend>
+    {% for key, label in goals_list %}<label class="choice"><input type="checkbox" name="goals" value="{{ key }}" {{ 'checked' if key in goals_selected }}><span>{{ label }}</span></label>{% endfor %}
+  </fieldset>
+  <label>About you (city, who you live with, what you are saving for)
+    <textarea name="background" rows="3">{{ f.get('background', profile.background if profile and profile.background else '') }}</textarea></label>
+  <div class="grid">
+    <label>Monthly income (₹) <input name="monthly_income" inputmode="decimal" value="{{ f.get('monthly_income', (profile.monthly_income_paise if profile else 0)|rupees_input) }}"></label>
+    <label>Fixed costs: rent, EMIs, bills (₹) <input name="fixed_costs" inputmode="decimal" value="{{ f.get('fixed_costs', (profile.fixed_costs_paise if profile else 0)|rupees_input) }}"></label>
+    <label>Monthly savings goal (₹) <input name="savings_goal" inputmode="decimal" value="{{ f.get('savings_goal', (profile.savings_goal_paise if profile else 0)|rupees_input) }}"></label>
+    <label>Month start day (1-28) <input name="month_start_day" inputmode="numeric" value="{{ f.get('month_start_day', profile.month_start_day if profile else 1) }}"></label>
+  </div>
+  <h2>Spending limits for {{ month|period_label(profile.month_start_day if profile else 1) }}</h2>
+  <label>Total monthly spending limit (₹) <input name="total_limit" inputmode="decimal" value="{{ f.get('total_limit', (budget.total_limit_paise if budget else 0)|rupees_input) }}"></label>
+  <div class="grid">
+  {% for c in categories %}
+    <label>{{ c }} (₹) <input name="limit_{{ c }}" inputmode="decimal" value="{{ f.get('limit_' ~ c, (limits.get(c, 0))|rupees_input) }}"></label>
+  {% endfor %}
+  </div>
+  <button class="primary">Save</button>
+</form>
+{% endblock %}

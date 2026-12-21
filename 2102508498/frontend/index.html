@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MyFitSync - Your Personal Fitness Intelligence" />
+    <title>MyFitSync | Personal Fitness Intelligence</title>
+    <script>
+      try {
+        var t = localStorage.getItem('myfitsync_theme');
+        if (t === 'dark') {
+          document.documentElement.classList.remove('light');
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-[#F6FAF7] dark:bg-[#0F1714] text-[#263D32] dark:text-[#E7F0EA] antialiased selection:bg-[#DCEFE3] selection:text-[#263D32] dark:selection:bg-[#1E352B] dark:selection:text-[#E7F0EA]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

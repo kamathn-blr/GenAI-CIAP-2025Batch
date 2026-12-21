@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Doc & Test Assistant</title>
+<style>
+  :root { --bg:#0b0d12; --card:rgba(24,27,34,.72); --solid:#12151b; --line:#2a2f3a; --fg:#e6e8ee; --mut:#8b93a5; --acc:#6ea8ff; --acc2:#a78bfa; --ok:#3ecf8e; --bad:#ff6b6b;
+          --ease-out:cubic-bezier(.23,1,.32,1); }
+  @media (prefers-color-scheme: light) { :root { --bg:#f3f5fb; --card:rgba(255,255,255,.78); --solid:#fff; --line:#dde1ea; --fg:#171a21; --mut:#5d6578; --acc:#2563eb; --acc2:#7c3aed; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,sans-serif; background:var(--bg); color:var(--fg); min-height:100vh; }
+
+  /* animated background: three blurred blobs, transform-only so it stays on the compositor */
+  .bg { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+  .bg i { position:absolute; width:46vmax; height:46vmax; border-radius:50%; filter:blur(90px); opacity:.28; will-change:transform; }
+  .bg i:nth-child(1) { background:var(--acc);  top:-18vmax; left:-12vmax; animation:drift1 26s ease-in-out infinite alternate; }
+  .bg i:nth-child(2) { background:var(--acc2); bottom:-20vmax; right:-14vmax; animation:drift2 32s ease-in-out infinite alternate; }
+  .bg i:nth-child(3) { background:var(--ok); width:30vmax; height:30vmax; top:35%; left:55%; opacity:.14; animation:drift3 38s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform:translate(18vmax,14vmax) scale(1.15); } }
+  @keyframes drift2 { to { transform:translate(-16vmax,-12vmax) scale(1.1); } }
+  @keyframes drift3 { to { transform:translate(-20vmax,10vmax) scale(.85); } }
+
+  header { padding:16px 24px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); background:var(--card); }
+  header h1 { font-size:18px; margin:0; flex:1; background:linear-gradient(90deg,var(--acc),var(--acc2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header a { color:var(--acc); text-decoration:none; transition:opacity 160ms ease; }
+  header a:hover { opacity:.75; }
+  main { max-width:960px; margin:0 auto; padding:20px; }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px;
+          backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 8px 24px -12px rgba(0,0,0,.35);
+          transition:border-color 200ms ease, box-shadow 200ms ease; }
+  section.card:not(.hide) { animation:rise 220ms var(--ease-out) both; }
+  @keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+  label { display:block; font-size:12px; color:var(--mut); margin:8px 0 4px; transition:color 160ms ease; }
+  input, textarea, select { width:100%; background:var(--solid); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:9px 10px; font:13px ui-monospace,monospace;
+          transition:border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease; }
+  input:hover, textarea:hover, select:hover { border-color:color-mix(in srgb, var(--acc) 55%, var(--line)); }
+  input:focus, textarea:focus, select:focus { outline:none; border-color:var(--acc); box-shadow:0 0 0 3px color-mix(in srgb, var(--acc) 28%, transparent); }
+  input::placeholder, textarea::placeholder { color:var(--mut); opacity:.7; }
+  label:focus-within { color:var(--acc); }
+  textarea { min-height:160px; resize:vertical; }
+  input[type=checkbox] { accent-color:var(--acc); }
+
+  button { background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#fff; border:0; border-radius:8px; padding:9px 15px; cursor:pointer; font-weight:600; margin-top:10px;
+           transition:transform 160ms var(--ease-out), box-shadow 160ms ease, opacity 160ms ease, background-color 160ms ease; }
+  button:active:not(:disabled) { transform:scale(.97); }
+  button:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  @media (hover:hover) and (pointer:fine) {
+    button:hover:not(:disabled) { box-shadow:0 6px 18px -6px color-mix(in srgb, var(--acc) 70%, transparent); transform:translateY(-1px); }
+    button:active:not(:disabled) { transform:scale(.97); }
+  }
+  button.sec { background:transparent; color:var(--fg); border:1px solid var(--line); }
+  button:disabled { opacity:.5; cursor:wait; }
+  nav { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
+  nav button { margin:0; background:var(--card); color:var(--mut); border:1px solid var(--line); }
+  @media (hover:hover) and (pointer:fine) { nav button:hover:not(.on) { color:var(--fg); border-color:var(--acc); box-shadow:none; } }
+  nav button.on { background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#fff; border-color:transparent; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; } .row > div { flex:1; min-width:200px; }
+  pre { background:var(--solid); border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; max-height:480px; white-space:pre-wrap; word-break:break-word; font-size:13px; }
+  .pass { color:var(--ok); } .fail { color:var(--bad); } .mut { color:var(--mut); font-size:13px; }
+  .hide { display:none; }
+  #health { padding:3px 10px; border:1px solid var(--line); border-radius:999px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg i { animation:none; }
+    section.card:not(.hide) { animation:none; }
+    button, input, textarea { transition-duration:0ms; }
+    button:hover:not(:disabled), button:active:not(:disabled) { transform:none; }
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+  <h1>API Documentation &amp; Testing Assistant</h1>
+  <a href="/api/docs" target="_blank">API reference</a>
+  <span class="mut" id="health">checking…</span>
+</header>
+<main>
+  <div class="card">
+    <label>Your API key (stored in this browser only)</label>
+    <div class="row"><div><input id="key" type="password" placeholder="apk_live_…"></div></div>
+    <p class="mut">No key? Create one via <code>POST /api/v1/keys</code> with your <code>x-admin-secret</code> (see README).</p>
+  </div>
+
+  <nav id="tabs">
+    <button data-t="docs" class="on">Generate docs</button>
+    <button data-t="gen">Generate tests</button>
+    <button data-t="run">Run tests</button>
+    <button data-t="review">Review spec</button>
+    <button data-t="hooks">Webhooks</button>
+  </nav>
+
+  <section id="t-docs" class="card">
+    <label>API spec / endpoint description / code</label>
+    <textarea id="docsSpec" placeholder="Paste OpenAPI JSON/YAML or describe your endpoints"></textarea>
+    <button id="docsBtn">Generate documentation</button>
+    <pre id="docsOut" class="hide"></pre>
+  </section>
+
+  <section id="t-gen" class="card hide">
+    <label>API spec</label>
+    <textarea id="genSpec"></textarea>
+    <div class="row"><div><label>Number of tests</label><input id="genCount" type="number" value="8" min="1" max="20"></div>
+    <div><label>Focus (optional)</label><input id="genFocus" placeholder="auth, validation…"></div></div>
+    <button id="genBtn">Generate tests</button>
+    <pre id="genOut" class="hide"></pre>
+    <button id="toRun" class="sec hide">Send to “Run tests” →</button>
+  </section>
+
+  <section id="t-run" class="card hide">
+    <label>Base URL of the API under test (must be public)</label>
+    <input id="runBase" value="https://jsonplaceholder.typicode.com" placeholder="https://jsonplaceholder.typicode.com">
+    <label>Tests (JSON array)</label>
+    <textarea id="runTests">[{"name":"get post 1","method":"GET","path":"/posts/1","expect":{"status":200,"bodyContains":["userId"]}}]</textarea>
+    <label><input type="checkbox" id="runAnalyze" style="width:auto"> Ask Gemini to explain failures</label>
+    <button id="runBtn">Run</button>
+    <div id="runOut" class="hide"></div>
+  </section>
+
+  <section id="t-review" class="card hide">
+    <label>API spec</label>
+    <textarea id="revSpec"></textarea>
+    <button id="revBtn">Review design</button>
+    <div id="revOut" class="hide"></div>
+  </section>
+
+  <section id="t-hooks" class="card hide">
+    <label>Webhook URL (must be public https)</label>
+    <input id="hookUrl" placeholder="https://webhook.site/your-id">
+    <button id="hookAdd">Register</button> <button id="hookList" class="sec">Refresh list</button>
+    <pre id="hookOut" class="hide"></pre>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try { $('key').value = localStorage.getItem('apikey') || ''; } catch (_) {}
+$('key').addEventListener('change', () => { try { localStorage.setItem('apikey', $('key').value); } catch (_) {} });
+// Pre-fill the shared demo key (if the server has one) so the UI works out of the box.
+if (!$('key').value) {
+  fetch('/api/demo-key').then((r) => r.json()).then((j) => {
+    if (j && j.success && j.data && j.data.apiKey && !$('key').value) $('key').value = j.data.apiKey;
+  }).catch(() => {});
+}
+
+fetch('/health').then(r => r.json()).then(j => {
+  $('health').textContent = `${j.data.model} · storage: ${j.data.storage}` + (j.data.geminiConfigured ? '' : ' · ⚠ Gemini key missing');
+}).catch(() => $('health').textContent = 'server unreachable');
+
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['docs','gen','run','review','hooks'].forEach(t => $('t-' + t).classList.toggle('hide', t !== b.dataset.t));
+});
+
+async function api(method, path, body) {
+  const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json', 'x-api-key': $('key').value.trim() }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 204) return {};
+  const j = await r.json();
+  if (!j.success) throw new Error(`${r.status} ${j.error?.code}: ${j.error?.message}`);
+  return j;
+}
+async function busy(btn, fn) {
+  btn.disabled = true; const t = btn.textContent; btn.textContent = 'Working…';
+  try { await fn(); } catch (e) { alert(e.message); } finally { btn.disabled = false; btn.textContent = t; }
+}
+function show(el, text) { el.textContent = text; el.classList.remove('hide'); }
+
+$('docsBtn').onclick = (e) => busy(e.target, async () => {
+  const j = await api('POST', '/api/v1/docs/generate', { spec: $('docsSpec').value });
+  show($('docsOut'), j.data.content);
+});
+
+let lastTests = null;
+$('genBtn').onclick = (e) => busy(e.target, async () => {
+  const j = await api('POST', '/api/v1/tests/generate', { spec: $('genSpec').value, count: +$('genCount').value, focus: $('genFocus').value || undefined });
+  lastTests = j.data.tests;
+  show($('genOut'), JSON.stringify(lastTests, null, 2));
+  $('toRun').classList.remove('hide');
+});
+$('toRun').onclick = () => { $('runTests').value = JSON.stringify(lastTests, null, 2); document.querySelector('[data-t=run]').click(); };
+
+$('runBtn').onclick = (e) => busy(e.target, async () => {
+  let tests; try { tests = JSON.parse($('runTests').value); } catch { throw new Error('Tests field is not valid JSON'); }
+  const j = await api('POST', '/api/v1/tests/run', { baseUrl: $('runBase').value.trim(), tests, analyzeFailures: $('runAnalyze').checked });
+  const d = j.data;
+  $('runOut').innerHTML = `<p><b>${d.summary.passed}/${d.summary.total} passed</b></p>` + d.results.map(r =>
+    `<div class="card"><b class="${r.passed ? 'pass' : 'fail'}">${r.passed ? 'PASS' : 'FAIL'}</b> ${esc(r.name)} <span class="mut">${esc(r.method)} ${esc(r.path)} → ${r.status ?? 'n/a'} (${r.durationMs}ms)</span>` +
+    (r.failures.length ? `<ul>${r.failures.map(f => `<li class="fail">${esc(f)}</li>`).join('')}</ul>` : '') + `</div>`).join('') +
+    (d.analysis ? `<h4>AI failure analysis</h4><pre>${esc(d.analysis)}</pre>` : '');
+  $('runOut').classList.remove('hide');
+});
+
+$('revBtn').onclick = (e) => busy(e.target, async () => {
+  const d = (await api('POST', '/api/v1/spec/review', { spec: $('revSpec').value })).data;
+  $('revOut').innerHTML = `<p><b>Score: ${esc(d.score)}/100</b> — ${esc(d.summary)}</p>` + (d.issues || []).map(i =>
+    `<div class="card"><b class="${i.severity === 'high' ? 'fail' : ''}">${esc(i.severity.toUpperCase())}</b> · ${esc(i.area)} · <code>${esc(i.location)}</code><br>${esc(i.problem)}<br><span class="pass">Fix:</span> ${esc(i.fix)}</div>`).join('');
+  $('revOut').classList.remove('hide');
+});
+
+$('hookAdd').onclick = (e) => busy(e.target, async () => {
+  const j = await api('POST', '/api/v1/webhooks', { url: $('hookUrl').value.trim() });
+  show($('hookOut'), 'SAVE THIS SECRET NOW:\n' + JSON.stringify(j.data, null, 2));
+});
+$('hookList').onclick = (e) => busy(e.target, async () => show($('hookOut'), JSON.stringify((await api('GET', '/api/v1/webhooks')).data, null, 2)));
+</script>
+</body>
+</html>

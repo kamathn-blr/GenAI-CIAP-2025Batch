@@ -1,0 +1,82 @@
+:root {
+  /* Core brand palette */
+  --color-ink: #191c3a;
+  --color-lavender: #f4f5fb;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-active: #3730a3;
+  --color-accent-teal: #2dd4bf;
+  --color-accent-teal-dark: #0f766e;
+  --color-violet: #7c3aed;
+  --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+
+  /* Semantic Theme - Light */
+  --bg-page: #f4f5fb;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-secondary: #f0f2fa;
+  --bg-composer-textarea: #ffffff;
+  --border-subtle: #e2e5f1;
+  --border-strong: #c8cede;
+  --border-focus: #4f46e5;
+  --text-primary: #191c3a;
+  --text-secondary: #5e6482;
+  --text-tertiary: #8b92b0;
+  --dot-color: rgba(25, 28, 58, 0.08);
+
+  /* Code window specific (always deep navy for supreme contrast) */
+  --code-bg: #12142b;
+  --code-header-bg: #191c3a;
+  --code-border: #23274d;
+  --code-text: #f8fafc;
+  --code-line-number: #50567a;
+  --code-selection: rgba(79, 70, 229, 0.4);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(25, 28, 58, 0.05);
+  --shadow-md: 0 6px 18px rgba(25, 28, 58, 0.07);
+  --shadow-lg: 0 16px 36px rgba(25, 28, 58, 0.1);
+  --shadow-code: 0 20px 48px rgba(18, 20, 43, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+
+  /* Typography */
+  --font-ui: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-code: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+
+  /* Geometry */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Theme Tokens */
+[data-theme="dark"] {
+  --bg-page: #0b0c18;
+  --bg-surface: #121426;
+  --bg-surface-elevated: #181a30;
+  --bg-surface-secondary: #1a1c35;
+  --bg-composer-textarea: #0d0f1f;
+  --border-subtle: #232646;
+  --border-strong: #333860;
+  --border-focus: #818cf8;
+  --text-primary: #f2f4fd;
+  --text-secondary: #9aa1c2;
+  --text-tertiary: #6b7294;
+  --dot-color: rgba(255, 255, 255, 0.06);
+
+  --code-bg: #090a16;
+  --code-header-bg: #111326;
+  --code-border: #1e213e;
+  --code-text: #f8fafc;
+  --code-line-number: #464c73;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.6);
+  --shadow-code: 0 24px 56px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+}

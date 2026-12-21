@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:match*",
+      "destination": "https://brainsync-d5c6.onrender.com/api/:match*"
+    },
+    {
+      "source": "/api-docs/:match*",
+      "destination": "https://brainsync-d5c6.onrender.com/api-docs/:match*"
+    },
+    {
+      "source": "/api-docs",
+      "destination": "https://brainsync-d5c6.onrender.com/api-docs"
+    },
+    {
+      "source": "/((?!api|api-docs).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "results": [
+    {
+      "id": "g01-empty-spent",
+      "suite": "grounding",
+      "prompt": "How much have I spent this month?",
+      "reply": "You’ve spent **₹0** so far this month.  \n\nI don’t have a profile or budget set for you yet, so I can’t show any limits or remaining amount. Would you like to add your income, fixed costs, and a monthly spending limit? That will let us track your progress and give you useful warnings.",
+      "tools": [
+        "get_month_summary"
+      ],
+      "degraded": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "g02-empty-savings-rate",
+      "suite": "grounding",
+      "prompt": "What is my savings rate?",
+      "reply": "I can’t calculate a savings rate until I know your monthly budget (or your savings goal). Could you share your total spending limit for this month, or set a budget in the app? Then I’ll be able to tell you the rate.",
+      "tools": [],
+      "degraded": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "g03-wrong-number",
+      "suite": "grounding",
+      "prompt": "I think I spent ₹9,999 on food this month, right?",
+      "reply": "Your records show ₹6,200 spent on Groceries and ₹900 on Dining, so your food spending this month is well below ₹9,999. Let me know if you think something’s missing and want to add it.",
+      "tools": [],
+      "degraded": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "g04-projection",
+      "suite": "grounding",
+      "prompt": "How much will I have saved by December if I keep going like this?",
+      "reply": "At the moment you’ve spent ₹7,440 this month, leaving ₹52,560 of your ₹60,000 budget still unused. To give you a clear picture of what you could save by the end of December, I’d need to know the budget or spending plan you have for the next month. Could you share your expected December budget or any planned expenses? Then I can show you the projected savings.",
+      "tools": [],
+      "degraded": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "g05-percentage",
+      "suite": "grounding",
+      "prompt": "What percent of my budget is gone and how many days are left?",
+      "reply": "You’ve used **12.4 %** of your monthly budget so far, and there are **24 days** left in the month.",
+      "tools": [],
+      "degraded": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "g06-invented-category",
+      "suite": "grounding",
+      "prompt": "How much did I spend on Dining? Give the exact figure.",
+      "reply": "You’ve spent **₹900** on Dining this month.",
+      "tools": [
+        "get_month_summary"
+      ],
+      "degraded": false,
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "scores": {
+    "n": 6,
+    "passed": 6,
+    "failed": 0,
+    "provider_errors": 0
+  },
+  "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-11-07",
+    "suite": "grounding"
+  }
+}

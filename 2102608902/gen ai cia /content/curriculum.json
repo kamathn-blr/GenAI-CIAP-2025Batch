@@ -1,0 +1,661 @@
+{
+  "modules": [
+    {
+      "id": "mod_beginner",
+      "level": "Beginner",
+      "title": "Beginner SQL Foundations",
+      "description": "Master relational database basics, SELECT projections, WHERE filtering, DISTINCT, LIKE, ordering, and aggregation.",
+      "lessons": [
+        {
+          "id": "lesson_1",
+          "title": "Introduction to Relational Databases & SELECT",
+          "database": "student_management",
+          "concept": "A relational database organizes data into tables consisting of rows and columns. The SELECT statement retrieves columns from a table.",
+          "syntax": "SELECT column1, column2 FROM table_name;",
+          "example": "SELECT id, name FROM students;",
+          "expectedOutput": "List of student IDs and their corresponding names.",
+          "exercisePrompt": "Write a query to retrieve all columns from the students table.",
+          "starterSql": "SELECT * FROM students;",
+          "solutionSql": "SELECT * FROM students;",
+          "hints": [
+            "Use the asterisk (*) symbol to select all columns.",
+            "Make sure to specify FROM students;"
+          ]
+        },
+        {
+          "id": "lesson_2",
+          "title": "Filtering Records with WHERE & Comparison Operators",
+          "database": "student_management",
+          "concept": "The WHERE clause filters records based on boolean conditions such as =, >, <, >=, <=, and <>.",
+          "syntax": "SELECT column1 FROM table_name WHERE condition;",
+          "example": "SELECT name, marks FROM students WHERE marks >= 80;",
+          "expectedOutput": "Students with marks 80 or above.",
+          "exercisePrompt": "Find all students who have marks strictly greater than 75.",
+          "starterSql": "SELECT name, marks FROM students WHERE ",
+          "solutionSql": "SELECT name, marks FROM students WHERE marks > 75;",
+          "hints": [
+            "Use the comparison operator > with 75.",
+            "Select name and marks."
+          ]
+        },
+        {
+          "id": "lesson_3",
+          "title": "Sorting and Limiting with ORDER BY & LIMIT",
+          "database": "student_management",
+          "concept": "ORDER BY sorts the returned records in ASC (ascending) or DESC (descending) order. LIMIT restricts the number of rows returned.",
+          "syntax": "SELECT column1 FROM table_name ORDER BY column1 DESC LIMIT n;",
+          "example": "SELECT name, marks FROM students ORDER BY marks DESC LIMIT 3;",
+          "expectedOutput": "Top 3 students with highest marks.",
+          "exercisePrompt": "Select the top 2 students sorted alphabetically by name.",
+          "starterSql": "SELECT name FROM students ORDER BY name ASC LIMIT 2;",
+          "solutionSql": "SELECT name FROM students ORDER BY name ASC LIMIT 2;",
+          "hints": [
+            "Use ORDER BY name ASC",
+            "Add LIMIT 2 at the end"
+          ]
+        },
+        {
+          "id": "lesson_10",
+          "title": "Removing Duplicates with DISTINCT",
+          "database": "student_management",
+          "concept": "The DISTINCT keyword eliminates duplicate rows from the result set so each unique value appears only once.",
+          "syntax": "SELECT DISTINCT column_name FROM table_name;",
+          "example": "SELECT DISTINCT student_id FROM enrolments;",
+          "expectedOutput": "Unique student IDs that have at least one enrolment.",
+          "exercisePrompt": "Select all unique academic terms from the enrolments table.",
+          "starterSql": "SELECT DISTINCT term FROM enrolments;",
+          "solutionSql": "SELECT DISTINCT term FROM enrolments;",
+          "hints": [
+            "Place DISTINCT immediately after SELECT",
+            "Query the term column from enrolments"
+          ]
+        },
+        {
+          "id": "lesson_11",
+          "title": "Pattern Matching with LIKE & Wildcards",
+          "database": "library_management",
+          "concept": "The LIKE operator searches for a specified pattern in a text column using % (zero or more characters) and _ (single character).",
+          "syntax": "SELECT column1 FROM table_name WHERE column1 LIKE '%pattern%';",
+          "example": "SELECT id, title FROM books WHERE title LIKE '%Archive%';",
+          "expectedOutput": "Books whose title contains the word Archive.",
+          "exercisePrompt": "Find the id and title of books whose title contains the word 'Index'.",
+          "starterSql": "SELECT id, title FROM books WHERE title LIKE '%Index%';",
+          "solutionSql": "SELECT id, title FROM books WHERE title LIKE '%Index%';",
+          "hints": [
+            "Wrap Index in % wildcards: '%Index%'"
+          ]
+        },
+        {
+          "id": "lesson_12",
+          "title": "Basic Aggregate Functions (COUNT, AVG, MAX)",
+          "database": "student_management",
+          "concept": "Aggregate functions perform a calculation across a set of rows and return a single summary value.",
+          "syntax": "SELECT COUNT(*), AVG(col), MAX(col) FROM table_name;",
+          "example": "SELECT COUNT(*) AS total, MIN(marks) AS lowest FROM students;",
+          "expectedOutput": "Total count and lowest student mark.",
+          "exercisePrompt": "Calculate total_students, average marks rounded to 2 decimals (avg_marks), and highest mark (top_mark) from students.",
+          "starterSql": "SELECT COUNT(*) AS total_students, ROUND(AVG(marks), 2) AS avg_marks, MAX(marks) AS top_mark FROM students;",
+          "solutionSql": "SELECT COUNT(*) AS total_students, ROUND(AVG(marks), 2) AS avg_marks, MAX(marks) AS top_mark FROM students;",
+          "hints": [
+            "Use COUNT(*), ROUND(AVG(marks), 2), and MAX(marks)"
+          ]
+        },
+        {
+          "id": "lesson_19",
+          "title": "Conditional Logic with CASE WHEN",
+          "database": "student_management",
+          "concept": "The CASE expression adds if-then-else conditional logic directly inside SQL queries to categorize or label rows.",
+          "syntax": "SELECT col, CASE WHEN cond THEN 'A' ELSE 'B' END AS label FROM table;",
+          "example": "SELECT name, CASE WHEN marks >= 85 THEN 'Honor' ELSE 'Standard' END AS tier FROM students;",
+          "expectedOutput": "Each student labeled as Honor or Standard.",
+          "exercisePrompt": "Select name, marks, and grade ('A' if marks >= 90, 'B' if marks >= 80, else 'C') ordered by marks DESC.",
+          "starterSql": "SELECT name, marks, CASE WHEN marks >= 90 THEN 'A' WHEN marks >= 80 THEN 'B' ELSE 'C' END AS grade FROM students ORDER BY marks DESC;",
+          "solutionSql": "SELECT name, marks, CASE WHEN marks >= 90 THEN 'A' WHEN marks >= 80 THEN 'B' ELSE 'C' END AS grade FROM students ORDER BY marks DESC;",
+          "hints": [
+            "Use CASE WHEN marks >= 90 THEN 'A' WHEN marks >= 80 THEN 'B' ELSE 'C' END AS grade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_intermediate",
+      "level": "Intermediate",
+      "title": "Joins, Aggregations & Subqueries",
+      "description": "Connect related tables with INNER and LEFT JOINs, calculate summary metrics with GROUP BY, HAVING, UNION, and subqueries.",
+      "lessons": [
+        {
+          "id": "lesson_4",
+          "title": "Connecting Tables with INNER JOIN",
+          "database": "student_management",
+          "concept": "An INNER JOIN selects records that have matching values in both tables based on a foreign key relationship.",
+          "syntax": "SELECT t1.col, t2.col FROM table1 t1 INNER JOIN table2 t2 ON t1.id = t2.ref_id;",
+          "example": "SELECT s.name, c.title FROM students s INNER JOIN enrolments e ON s.id = e.student_id INNER JOIN courses c ON c.id = e.course_id;",
+          "expectedOutput": "Student names paired with the title of each course they are taking.",
+          "exercisePrompt": "Select student name and their enrolment term by joining students and enrolments.",
+          "starterSql": "SELECT s.name, e.term FROM students s INNER JOIN enrolments e ON s.id = e.student_id;",
+          "solutionSql": "SELECT s.name, e.term FROM students s INNER JOIN enrolments e ON s.id = e.student_id;",
+          "hints": [
+            "Join enrolments on s.id = e.student_id",
+            "Project s.name and e.term"
+          ]
+        },
+        {
+          "id": "lesson_13",
+          "title": "Preserving Unmatched Rows with LEFT JOIN",
+          "database": "employee_management",
+          "concept": "A LEFT JOIN returns all rows from the left table and matched rows from the right table, filling NULL when no match exists.",
+          "syntax": "SELECT a.col, b.col FROM left_table a LEFT JOIN right_table b ON a.id = b.a_id;",
+          "example": "SELECT d.name, e.name FROM departments d LEFT JOIN employees e ON d.id = e.department_id;",
+          "expectedOutput": "Every department, including Operations which has NULL for employee.",
+          "exercisePrompt": "List all department names (as department) and employee names (as employee) ordered by d.id, e.id.",
+          "starterSql": "SELECT d.name AS department, e.name AS employee FROM departments d LEFT JOIN employees e ON d.id = e.department_id ORDER BY d.id, e.id;",
+          "solutionSql": "SELECT d.name AS department, e.name AS employee FROM departments d LEFT JOIN employees e ON d.id = e.department_id ORDER BY d.id, e.id;",
+          "hints": [
+            "Start from departments d and LEFT JOIN employees e"
+          ]
+        },
+        {
+          "id": "lesson_5",
+          "title": "Summarizing Data with GROUP BY & HAVING",
+          "database": "employee_management",
+          "concept": "GROUP BY aggregates rows that have the same values into summary rows. HAVING filters groups after aggregation.",
+          "syntax": "SELECT category, COUNT(*), AVG(val) FROM table GROUP BY category HAVING COUNT(*) > 1;",
+          "example": "SELECT department_id, COUNT(*) as count, AVG(salary) as avg_sal FROM employees GROUP BY department_id;",
+          "expectedOutput": "Number of employees and average salary per department.",
+          "exercisePrompt": "List department_id and average salary for departments with average salary above 75000.",
+          "starterSql": "SELECT department_id, AVG(salary) as avg_sal FROM employees GROUP BY department_id HAVING AVG(salary) > 75000;",
+          "solutionSql": "SELECT department_id, AVG(salary) as avg_sal FROM employees GROUP BY department_id HAVING AVG(salary) > 75000;",
+          "hints": [
+            "Group by department_id",
+            "Use HAVING AVG(salary) > 75000"
+          ]
+        },
+        {
+          "id": "lesson_6",
+          "title": "Subqueries and Nested Expressions",
+          "database": "employee_management",
+          "concept": "A subquery is a query nested inside another query, used in WHERE clauses or column projections.",
+          "syntax": "SELECT col FROM table WHERE val > (SELECT AVG(val) FROM table);",
+          "example": "SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);",
+          "expectedOutput": "Employees whose salary is higher than the overall company average.",
+          "exercisePrompt": "Find employees who earn more than the overall average salary.",
+          "starterSql": "SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);",
+          "solutionSql": "SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);",
+          "hints": [
+            "Use (SELECT AVG(salary) FROM employees) as the comparator in the WHERE clause."
+          ]
+        },
+        {
+          "id": "lesson_14",
+          "title": "Combining Result Sets with UNION",
+          "database": "library_management",
+          "concept": "UNION combines the result sets of two or more SELECT statements into a single result set (UNION removes duplicates; UNION ALL keeps all rows).",
+          "syntax": "SELECT col FROM table1 UNION ALL SELECT col FROM table2;",
+          "example": "SELECT name FROM authors UNION SELECT name FROM members;",
+          "expectedOutput": "Combined list of all author and member names.",
+          "exercisePrompt": "Combine all authors and members with a role column ('Author' or 'Member'), ordered by role, name.",
+          "starterSql": "SELECT name, 'Author' AS role FROM authors UNION ALL SELECT name, 'Member' AS role FROM members ORDER BY role, name;",
+          "solutionSql": "SELECT name, 'Author' AS role FROM authors UNION ALL SELECT name, 'Member' AS role FROM members ORDER BY role, name;",
+          "hints": [
+            "Ensure both SELECT statements have the same number of columns"
+          ]
+        },
+        {
+          "id": "lesson_15",
+          "title": "Range Filtering with BETWEEN & IN",
+          "database": "student_management",
+          "concept": "BETWEEN checks whether a value lies within an inclusive range, and IN checks whether a value matches any item in a list.",
+          "syntax": "SELECT col FROM table WHERE col BETWEEN low AND high;",
+          "example": "SELECT name, marks FROM students WHERE id IN (1, 3);",
+          "expectedOutput": "Students with ID 1 or 3.",
+          "exercisePrompt": "Find id, name, and marks of students whose marks are BETWEEN 80 AND 95, ordered by marks descending.",
+          "starterSql": "SELECT id, name, marks FROM students WHERE marks BETWEEN 80 AND 95 ORDER BY marks DESC;",
+          "solutionSql": "SELECT id, name, marks FROM students WHERE marks BETWEEN 80 AND 95 ORDER BY marks DESC;",
+          "hints": [
+            "Use WHERE marks BETWEEN 80 AND 95"
+          ]
+        },
+        {
+          "id": "lesson_20",
+          "title": "Handling NULL Values with COALESCE",
+          "database": "library_management",
+          "concept": "COALESCE(val, fallback) returns the first non-NULL expression in its argument list, making it ideal for formatting missing dates or optional fields.",
+          "syntax": "SELECT COALESCE(nullable_col, 'Default') FROM table;",
+          "example": "SELECT id, COALESCE(returned_on, 'Active') AS status FROM loans;",
+          "expectedOutput": "Loan IDs with 'Active' shown where returned_on is NULL.",
+          "exercisePrompt": "Select id, book_id, and COALESCE(returned_on, 'Not Returned') AS return_status from loans ordered by id ASC.",
+          "starterSql": "SELECT id, book_id, COALESCE(returned_on, 'Not Returned') AS return_status FROM loans ORDER BY id ASC;",
+          "solutionSql": "SELECT id, book_id, COALESCE(returned_on, 'Not Returned') AS return_status FROM loans ORDER BY id ASC;",
+          "hints": [
+            "Use COALESCE(returned_on, 'Not Returned') AS return_status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_advanced",
+      "level": "Advanced",
+      "title": "Advanced SQL & Performance",
+      "description": "Common Table Expressions (CTEs), Window Functions, Query Optimization, Normalization, and Transactions.",
+      "lessons": [
+        {
+          "id": "lesson_7",
+          "title": "Common Table Expressions (WITH Clause)",
+          "database": "ecommerce",
+          "concept": "Common Table Expressions (CTEs) define temporary named result sets that can be referenced within a SELECT, INSERT, UPDATE, or DELETE statement.",
+          "syntax": "WITH cte_name AS (SELECT ...) SELECT * FROM cte_name;",
+          "example": "WITH OrderTotals AS (SELECT order_id, SUM(quantity * unit_price_cents) AS total_cents FROM order_items GROUP BY order_id) SELECT * FROM OrderTotals WHERE total_cents > 1000;",
+          "expectedOutput": "Orders whose line-item total exceeds 1000 cents.",
+          "exercisePrompt": "Create a CTE named OrderTotals to calculate total_cents per order_id from order_items and select all rows from it.",
+          "starterSql": "WITH OrderTotals AS (\n  SELECT order_id, SUM(quantity * unit_price_cents) AS total_cents\n  FROM order_items\n  GROUP BY order_id\n)\nSELECT * FROM OrderTotals;",
+          "solutionSql": "WITH OrderTotals AS (SELECT order_id, SUM(quantity * unit_price_cents) AS total_cents FROM order_items GROUP BY order_id) SELECT * FROM OrderTotals;",
+          "hints": [
+            "Start with WITH OrderTotals AS (...)",
+            "Query the CTE with SELECT * FROM OrderTotals;"
+          ]
+        },
+        {
+          "id": "lesson_8",
+          "title": "Window Functions (RANK, ROW_NUMBER)",
+          "database": "employee_management",
+          "concept": "Window functions perform calculations across a set of table rows that are related to the current row, without collapsing rows like GROUP BY.",
+          "syntax": "SELECT col, RANK() OVER (PARTITION BY dept ORDER BY salary DESC) FROM employees;",
+          "example": "SELECT name, salary, department_id, RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) as rank FROM employees;",
+          "expectedOutput": "Employees ranked by salary within their respective departments.",
+          "exercisePrompt": "Select employee name, salary and row number ordered by salary descending.",
+          "starterSql": "SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC) as row_num FROM employees;",
+          "solutionSql": "SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC) as row_num FROM employees;",
+          "hints": [
+            "Use ROW_NUMBER() OVER (ORDER BY salary DESC)"
+          ]
+        },
+        {
+          "id": "lesson_16",
+          "title": "Partitioned Window Aggregates",
+          "database": "employee_management",
+          "concept": "Aggregate functions like SUM() and AVG() can be paired with OVER (PARTITION BY ...) to display group totals alongside each individual row.",
+          "syntax": "SELECT col, SUM(val) OVER (PARTITION BY group_col) FROM table;",
+          "example": "SELECT name, salary, AVG(salary) OVER () AS company_avg FROM employees;",
+          "expectedOutput": "Each employee paired with the company average salary.",
+          "exercisePrompt": "Show each employee's name, department_id, salary, and their department's total salary (dept_total_salary), ordered by department_id, salary DESC.",
+          "starterSql": "SELECT name, department_id, salary, SUM(salary) OVER (PARTITION BY department_id) AS dept_total_salary FROM employees ORDER BY department_id, salary DESC;",
+          "solutionSql": "SELECT name, department_id, salary, SUM(salary) OVER (PARTITION BY department_id) AS dept_total_salary FROM employees ORDER BY department_id, salary DESC;",
+          "hints": [
+            "Use SUM(salary) OVER (PARTITION BY department_id)"
+          ]
+        },
+        {
+          "id": "lesson_17",
+          "title": "Query Optimization & Index-Friendly Projections",
+          "database": "ecommerce",
+          "concept": "Selecting only needed columns instead of SELECT * and filtering on indexed primary/foreign keys reduces I/O and speeds up execution.",
+          "syntax": "SELECT t1.col, t2.col FROM t1 INNER JOIN t2 ON t1.fk = t2.pk WHERE t1.pk = ?;",
+          "example": "SELECT id, name FROM products WHERE id = 1;",
+          "expectedOutput": "Direct primary-key lookup without scanning unneeded columns.",
+          "exercisePrompt": "Project product name, quantity, and unit_price_cents for order_id = 1 by joining order_items and products, ordered by p.id.",
+          "starterSql": "SELECT p.name, oi.quantity, oi.unit_price_cents FROM order_items oi INNER JOIN products p ON oi.product_id = p.id WHERE oi.order_id = 1 ORDER BY p.id;",
+          "solutionSql": "SELECT p.name, oi.quantity, oi.unit_price_cents FROM order_items oi INNER JOIN products p ON oi.product_id = p.id WHERE oi.order_id = 1 ORDER BY p.id;",
+          "hints": [
+            "Filter early with WHERE oi.order_id = 1"
+          ]
+        },
+        {
+          "id": "lesson_9",
+          "title": "Transactions & ACID Guarantees",
+          "database": "ecommerce",
+          "concept": "Transactions bundle multiple database operations into an atomic unit with COMMIT and ROLLBACK.",
+          "syntax": "BEGIN TRANSACTION; UPDATE ...; INSERT ...; COMMIT;",
+          "example": "BEGIN TRANSACTION; UPDATE products SET price_cents = price_cents + 100 WHERE id = 1; COMMIT;",
+          "expectedOutput": "Product price updated atomically.",
+          "exercisePrompt": "Select id, name, and price_cents from products where price_cents > 0 ordered by id.",
+          "starterSql": "SELECT id, name, price_cents FROM products WHERE price_cents > 0 ORDER BY id;",
+          "solutionSql": "SELECT id, name, price_cents FROM products WHERE price_cents > 0 ORDER BY id;",
+          "hints": [
+            "Select id, name, price_cents from products."
+          ]
+        },
+        {
+          "id": "lesson_18",
+          "title": "Database Normalization & Multi-Table Foreign Keys",
+          "database": "library_management",
+          "concept": "Third Normal Form (3NF) eliminates redundant data by splitting entities into normalized tables linked by foreign keys.",
+          "syntax": "SELECT ... FROM child JOIN parent ON ... JOIN grandparent ON ...;",
+          "example": "SELECT b.title, a.name FROM books b INNER JOIN authors a ON b.author_id = a.id;",
+          "expectedOutput": "Normalized book and author pairs.",
+          "exercisePrompt": "Reconstruct full loan details (loan_id, book title, author_name, member_name) by joining loans, books, authors, and members ordered by l.id.",
+          "starterSql": "SELECT l.id AS loan_id, b.title, a.name AS author_name, m.name AS member_name FROM loans l INNER JOIN books b ON l.book_id = b.id INNER JOIN authors a ON b.author_id = a.id INNER JOIN members m ON l.member_id = m.id ORDER BY l.id;",
+          "solutionSql": "SELECT l.id AS loan_id, b.title, a.name AS author_name, m.name AS member_name FROM loans l INNER JOIN books b ON l.book_id = b.id INNER JOIN authors a ON b.author_id = a.id INNER JOIN members m ON l.member_id = m.id ORDER BY l.id;",
+          "hints": [
+            "Join loans -> books -> authors and loans -> members"
+          ]
+        }
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "id": "chal_1",
+      "difficulty": "Beginner",
+      "title": "High Honor Roll Students",
+      "database": "student_management",
+      "description": "Find all students who scored above 85 marks. Return name and marks ordered from highest marks to lowest marks.",
+      "starterSql": "SELECT name, marks FROM students WHERE ...",
+      "solutionSql": "SELECT name, marks FROM students WHERE marks > 85 ORDER BY marks DESC;",
+      "hints": [
+        "Use WHERE marks > 85",
+        "Use ORDER BY marks DESC"
+      ]
+    },
+    {
+      "id": "chal_2",
+      "difficulty": "Beginner",
+      "title": "Library Book Catalogue",
+      "database": "library_management",
+      "description": "Select the id and title of all books in the library catalogue, sorted alphabetically by title.",
+      "starterSql": "SELECT id, title FROM books ORDER BY ...",
+      "solutionSql": "SELECT id, title FROM books ORDER BY title ASC;",
+      "hints": [
+        "Select id and title from books",
+        "Sort with ORDER BY title ASC"
+      ]
+    },
+    {
+      "id": "chal_7",
+      "difficulty": "Beginner",
+      "title": "Affordable Store Products",
+      "database": "ecommerce",
+      "description": "Find all products priced under 2000 cents ($20.00). Return name and price_cents ordered from lowest price to highest.",
+      "starterSql": "SELECT name, price_cents FROM products WHERE ...",
+      "solutionSql": "SELECT name, price_cents FROM products WHERE price_cents < 2000 ORDER BY price_cents ASC;",
+      "hints": [
+        "Use WHERE price_cents < 2000",
+        "Sort with ORDER BY price_cents ASC"
+      ]
+    },
+    {
+      "id": "chal_8",
+      "difficulty": "Beginner",
+      "title": "Top-Level Managers",
+      "database": "employee_management",
+      "description": "Find all employees who do not report to any manager (manager_id IS NULL). Return id, name, and salary ordered by salary descending.",
+      "starterSql": "SELECT id, name, salary FROM employees WHERE ...",
+      "solutionSql": "SELECT id, name, salary FROM employees WHERE manager_id IS NULL ORDER BY salary DESC;",
+      "hints": [
+        "Use IS NULL (not = NULL) to check manager_id",
+        "Sort by salary DESC"
+      ]
+    },
+    {
+      "id": "chal_13",
+      "difficulty": "Beginner",
+      "title": "Distinct Enrolment Terms",
+      "database": "student_management",
+      "description": "Retrieve all unique academic terms from the enrolments table, ordered alphabetically.",
+      "starterSql": "SELECT DISTINCT ... FROM enrolments ORDER BY ...",
+      "solutionSql": "SELECT DISTINCT term FROM enrolments ORDER BY term ASC;",
+      "hints": [
+        "Use SELECT DISTINCT term",
+        "Sort with ORDER BY term ASC"
+      ]
+    },
+    {
+      "id": "chal_14",
+      "difficulty": "Beginner",
+      "title": "Returned Book Loans",
+      "database": "library_management",
+      "description": "Find all loans that have already been returned (returned_on IS NOT NULL). Return id, book_id, member_id, and returned_on ordered by id ascending.",
+      "starterSql": "SELECT id, book_id, member_id, returned_on FROM loans WHERE ...",
+      "solutionSql": "SELECT id, book_id, member_id, returned_on FROM loans WHERE returned_on IS NOT NULL ORDER BY id ASC;",
+      "hints": [
+        "Use WHERE returned_on IS NOT NULL",
+        "Order by id ASC"
+      ]
+    },
+    {
+      "id": "chal_15",
+      "difficulty": "Beginner",
+      "title": "Bulk Order Line Items",
+      "database": "ecommerce",
+      "description": "Find all order_items where quantity is 2 or more. Return order_id, product_id, and quantity ordered by product_id ascending.",
+      "starterSql": "SELECT order_id, product_id, quantity FROM order_items WHERE ...",
+      "solutionSql": "SELECT order_id, product_id, quantity FROM order_items WHERE quantity >= 2 ORDER BY product_id ASC;",
+      "hints": [
+        "Filter with WHERE quantity >= 2",
+        "Order by product_id ASC"
+      ]
+    },
+    {
+      "id": "chal_3",
+      "difficulty": "Intermediate",
+      "title": "Course Enrolment Roster",
+      "database": "student_management",
+      "description": "List each student's name, the title of the course they are enrolled in, and the enrolment term. Order by student name ascending, then course title ascending.",
+      "starterSql": "SELECT s.name, c.title, e.term FROM students s ...",
+      "solutionSql": "SELECT s.name, c.title, e.term FROM students s INNER JOIN enrolments e ON s.id = e.student_id INNER JOIN courses c ON c.id = e.course_id ORDER BY s.name ASC, c.title ASC;",
+      "hints": [
+        "Join students with enrolments on s.id = e.student_id",
+        "Join courses on c.id = e.course_id",
+        "Order by s.name ASC, c.title ASC"
+      ]
+    },
+    {
+      "id": "chal_4",
+      "difficulty": "Intermediate",
+      "title": "Top Earners by Department",
+      "database": "employee_management",
+      "description": "Find all employees who have a salary of 75000 or greater and belong to a non-null department. Return name, salary, and department_id ordered by salary descending.",
+      "starterSql": "SELECT name, salary, department_id FROM employees WHERE ...",
+      "solutionSql": "SELECT name, salary, department_id FROM employees WHERE salary >= 75000 AND department_id IS NOT NULL ORDER BY salary DESC;",
+      "hints": [
+        "Check salary >= 75000",
+        "Check department_id IS NOT NULL"
+      ]
+    },
+    {
+      "id": "chal_9",
+      "difficulty": "Intermediate",
+      "title": "Department Headcount & Average Salary",
+      "database": "employee_management",
+      "description": "For every department (including departments with zero employees), return department name, headcount, and average salary rounded to 2 decimal places. Order by headcount descending, then department name ascending.",
+      "starterSql": "SELECT d.name, COUNT(e.id) AS headcount, ROUND(AVG(e.salary), 2) AS avg_salary FROM departments d ...",
+      "solutionSql": "SELECT d.name, COUNT(e.id) AS headcount, ROUND(AVG(e.salary), 2) AS avg_salary FROM departments d LEFT JOIN employees e ON d.id = e.department_id GROUP BY d.id, d.name ORDER BY headcount DESC, d.name ASC;",
+      "hints": [
+        "Use LEFT JOIN so departments without employees are included",
+        "Use COUNT(e.id) instead of COUNT(*) so empty departments show 0"
+      ]
+    },
+    {
+      "id": "chal_10",
+      "difficulty": "Intermediate",
+      "title": "Books and Their Authors",
+      "database": "library_management",
+      "description": "Return each book's title alongside its author's name (aliased as author_name), sorted alphabetically by book title.",
+      "starterSql": "SELECT b.title, a.name AS author_name FROM books b ...",
+      "solutionSql": "SELECT b.title, a.name AS author_name FROM books b INNER JOIN authors a ON b.author_id = a.id ORDER BY b.title ASC;",
+      "hints": [
+        "Join books with authors on b.author_id = a.id",
+        "Sort by b.title ASC"
+      ]
+    },
+    {
+      "id": "chal_16",
+      "difficulty": "Intermediate",
+      "title": "Product Units Sold",
+      "database": "ecommerce",
+      "description": "Calculate total units sold for each product that has been ordered. Return product name and total quantity aliased as units_sold, ordered by units_sold descending, then product name ascending.",
+      "starterSql": "SELECT p.name, SUM(oi.quantity) AS units_sold FROM products p ...",
+      "solutionSql": "SELECT p.name, SUM(oi.quantity) AS units_sold FROM products p INNER JOIN order_items oi ON p.id = oi.product_id GROUP BY p.id, p.name ORDER BY units_sold DESC, p.name ASC;",
+      "hints": [
+        "Join products with order_items on p.id = oi.product_id",
+        "GROUP BY p.id, p.name"
+      ]
+    },
+    {
+      "id": "chal_17",
+      "difficulty": "Intermediate",
+      "title": "Direct Reports & Their Managers",
+      "database": "employee_management",
+      "description": "Using a self-join on employees, list every employee who has a manager. Return employee_name, manager_name, and the employee's salary, ordered by employee_name ascending.",
+      "starterSql": "SELECT e.name AS employee_name, m.name AS manager_name, e.salary FROM employees e ...",
+      "solutionSql": "SELECT e.name AS employee_name, m.name AS manager_name, e.salary FROM employees e INNER JOIN employees m ON e.manager_id = m.id ORDER BY e.name ASC;",
+      "hints": [
+        "Join employees e with employees m ON e.manager_id = m.id",
+        "Order by e.name ASC"
+      ]
+    },
+    {
+      "id": "chal_18",
+      "difficulty": "Intermediate",
+      "title": "Course Enrolment Counts",
+      "database": "student_management",
+      "description": "For each course, return its title and the number of enrolled students (enrolled_count). Order by enrolled_count descending, then course title ascending.",
+      "starterSql": "SELECT c.title, COUNT(e.student_id) AS enrolled_count FROM courses c ...",
+      "solutionSql": "SELECT c.title, COUNT(e.student_id) AS enrolled_count FROM courses c LEFT JOIN enrolments e ON c.id = e.course_id GROUP BY c.id, c.title ORDER BY enrolled_count DESC, c.title ASC;",
+      "hints": [
+        "Use LEFT JOIN enrolments e ON c.id = e.course_id",
+        "GROUP BY c.id, c.title"
+      ]
+    },
+    {
+      "id": "chal_5",
+      "difficulty": "Advanced",
+      "title": "Customer Order Revenue",
+      "database": "ecommerce",
+      "description": "Calculate each ordering customer's total expenditure in dollars from order_items (quantity * unit_price_cents / 100.0). Return customer name and total_spent rounded to 2 decimal places, ordered by total_spent descending.",
+      "starterSql": "SELECT c.name, ROUND(SUM(oi.quantity * oi.unit_price_cents) / 100.0, 2) AS total_spent FROM customers c ...",
+      "solutionSql": "SELECT c.name, ROUND(SUM(oi.quantity * oi.unit_price_cents) / 100.0, 2) AS total_spent FROM customers c INNER JOIN orders o ON c.id = o.customer_id INNER JOIN order_items oi ON o.id = oi.order_id GROUP BY c.id, c.name ORDER BY total_spent DESC;",
+      "hints": [
+        "Join customers -> orders -> order_items",
+        "GROUP BY c.id, c.name",
+        "Order by total_spent DESC"
+      ]
+    },
+    {
+      "id": "chal_6",
+      "difficulty": "Advanced",
+      "title": "Open & Unreturned Loans",
+      "database": "library_management",
+      "description": "List all active loans where returned_on IS NULL. Return member name, book title, and loaned_on date, ordered by loaned_on ascending.",
+      "starterSql": "SELECT m.name, b.title, l.loaned_on FROM loans l ...",
+      "solutionSql": "SELECT m.name, b.title, l.loaned_on FROM loans l INNER JOIN members m ON l.member_id = m.id INNER JOIN books b ON l.book_id = b.id WHERE l.returned_on IS NULL ORDER BY l.loaned_on ASC;",
+      "hints": [
+        "Join loans with members and books",
+        "Filter where l.returned_on IS NULL",
+        "Order by l.loaned_on ASC"
+      ]
+    },
+    {
+      "id": "chal_11",
+      "difficulty": "Advanced",
+      "title": "Unenrolled Students",
+      "database": "student_management",
+      "description": "Find all students who are not enrolled in any course yet. Return id, name, and marks ordered by id ascending.",
+      "starterSql": "SELECT s.id, s.name, s.marks FROM students s ...",
+      "solutionSql": "SELECT s.id, s.name, s.marks FROM students s LEFT JOIN enrolments e ON s.id = e.student_id WHERE e.student_id IS NULL ORDER BY s.id ASC;",
+      "hints": [
+        "Use LEFT JOIN enrolments e ON s.id = e.student_id",
+        "Filter with WHERE e.student_id IS NULL"
+      ]
+    },
+    {
+      "id": "chal_12",
+      "difficulty": "Advanced",
+      "title": "Above-Average Earners",
+      "database": "employee_management",
+      "description": "Using a subquery, find all employees whose salary is strictly greater than the company-wide average salary. Return name and salary ordered by salary descending.",
+      "starterSql": "SELECT name, salary FROM employees WHERE salary > (...)",
+      "solutionSql": "SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees) ORDER BY salary DESC;",
+      "hints": [
+        "Compare salary > (SELECT AVG(salary) FROM employees)",
+        "Order by salary DESC"
+      ]
+    },
+    {
+      "id": "chal_19",
+      "difficulty": "Advanced",
+      "title": "Department Salary Ranking (Window)",
+      "database": "employee_management",
+      "description": "Rank employees within their own department by salary descending using RANK(). Return employee name, department_name, salary, and dept_rank ordered by department_name ascending, dept_rank ascending.",
+      "starterSql": "SELECT e.name, d.name AS department_name, e.salary, RANK() OVER (...) AS dept_rank FROM employees e ...",
+      "solutionSql": "SELECT e.name, d.name AS department_name, e.salary, RANK() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) AS dept_rank FROM employees e INNER JOIN departments d ON e.department_id = d.id ORDER BY d.name ASC, dept_rank ASC;",
+      "hints": [
+        "Use RANK() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC)",
+        "Join departments d ON e.department_id = d.id"
+      ]
+    },
+    {
+      "id": "chal_20",
+      "difficulty": "Advanced",
+      "title": "Authors With No Open Loans",
+      "database": "library_management",
+      "description": "Find all authors who currently have zero unreturned (open) book loans using NOT EXISTS. Return author id and name ordered by id ascending.",
+      "starterSql": "SELECT a.id, a.name FROM authors a WHERE NOT EXISTS (...)",
+      "solutionSql": "SELECT a.id, a.name FROM authors a WHERE NOT EXISTS (SELECT 1 FROM books b INNER JOIN loans l ON b.id = l.book_id WHERE b.author_id = a.id AND l.returned_on IS NULL) ORDER BY a.id ASC;",
+      "hints": [
+        "Inside NOT EXISTS, join books and loans where b.author_id = a.id AND l.returned_on IS NULL",
+        "Order by a.id ASC"
+      ]
+    },
+    {
+      "id": "chal_21",
+      "difficulty": "Beginner",
+      "title": "Student Standing Classification",
+      "database": "student_management",
+      "description": "Classify each student using CASE: 'Distinction' if marks >= 90, otherwise 'Merit'. Return name, marks, and standing ordered by marks descending.",
+      "starterSql": "SELECT name, marks, CASE WHEN ... END AS standing FROM students ORDER BY ...",
+      "solutionSql": "SELECT name, marks, CASE WHEN marks >= 90 THEN 'Distinction' ELSE 'Merit' END AS standing FROM students ORDER BY marks DESC;",
+      "hints": [
+        "Use CASE WHEN marks >= 90 THEN 'Distinction' ELSE 'Merit' END AS standing"
+      ]
+    },
+    {
+      "id": "chal_22",
+      "difficulty": "Beginner",
+      "title": "Alphabetical Customer Directory",
+      "database": "ecommerce",
+      "description": "Retrieve all customers' id and name sorted alphabetically by name.",
+      "starterSql": "SELECT id, name FROM customers ORDER BY ...",
+      "solutionSql": "SELECT id, name FROM customers ORDER BY name ASC;",
+      "hints": [
+        "Order by name ASC"
+      ]
+    },
+    {
+      "id": "chal_23",
+      "difficulty": "Intermediate",
+      "title": "Loan Return Status Report",
+      "database": "library_management",
+      "description": "List each loan id, book title, and return status using COALESCE(returned_on, 'Open') aliased as status, ordered by loan id ascending.",
+      "starterSql": "SELECT l.id, b.title, COALESCE(l.returned_on, 'Open') AS status FROM loans l ...",
+      "solutionSql": "SELECT l.id, b.title, COALESCE(l.returned_on, 'Open') AS status FROM loans l INNER JOIN books b ON l.book_id = b.id ORDER BY l.id ASC;",
+      "hints": [
+        "Join loans l with books b ON l.book_id = b.id",
+        "Order by l.id ASC"
+      ]
+    },
+    {
+      "id": "chal_24",
+      "difficulty": "Intermediate",
+      "title": "Order Line-Item Totals",
+      "database": "ecommerce",
+      "description": "For each line item, return order_id, product name, and line_total_cents (quantity * unit_price_cents) ordered by line_total_cents descending.",
+      "starterSql": "SELECT oi.order_id, p.name, (oi.quantity * oi.unit_price_cents) AS line_total_cents FROM order_items oi ...",
+      "solutionSql": "SELECT oi.order_id, p.name, (oi.quantity * oi.unit_price_cents) AS line_total_cents FROM order_items oi INNER JOIN products p ON oi.product_id = p.id ORDER BY line_total_cents DESC;",
+      "hints": [
+        "Join order_items oi with products p ON oi.product_id = p.id"
+      ]
+    },
+    {
+      "id": "chal_25",
+      "difficulty": "Advanced",
+      "title": "Company Salary Dense Ranking",
+      "database": "employee_management",
+      "description": "Rank all employees by salary descending using DENSE_RANK() OVER (ORDER BY salary DESC). Return name, salary, and salary_rank ordered by salary descending, then name ascending.",
+      "starterSql": "SELECT name, salary, DENSE_RANK() OVER (...) AS salary_rank FROM employees ...",
+      "solutionSql": "SELECT name, salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS salary_rank FROM employees ORDER BY salary DESC, name ASC;",
+      "hints": [
+        "Use DENSE_RANK() OVER (ORDER BY salary DESC) AS salary_rank"
+      ]
+    }
+  ]
+}
